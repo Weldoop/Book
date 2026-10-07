@@ -37,7 +37,7 @@
   "notes": [
     "All 200 player inputs were sent. Seven rolled back and three were classified as out of character, so the save's own counter finished at 190.",
     "Single-call input stays flat from turn 20 (about 5.2k billed tokens). Turn 175's own context estimate is 4,351 tokens; Anthropic billed 5,282 for that call.",
-    "Of the five turn-200 probes, the mower answer was correct ('4 p.m. on Saturday') and the keyword list did not contain that spelling. The cafe and milk probes matched because those words appear in the money ledger, inside answers that denied the original scene. Nickname and bins were not recalled."
+    "Of the five turn-200 probes, the mower answer was correct ('4 p.m. on Saturday') and the keyword list did not contain that spelling. The cafe and milk probes matched because those words appear in the money ledger, inside answers that denied the original scene. The nickname is still a fact on the player ('weldo'); the out-of-character reply said it had not been shown. The bins were not in the story."
   ],
   "turns": [
     {
