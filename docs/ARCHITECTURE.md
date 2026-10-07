@@ -1045,7 +1045,7 @@ and the ADR 0005 through 0023 changes; 461 tests pass.
 | Place from `at`, a clock that can go back, no charge when it cost nothing, cast slots (ADR 0021) | done; played live for 69 turns on Haiku 4.5 |
 | Validators that read less prose, the normalize pass, dated memory, energy drift, name-only highlights (ADR 0022) | done; played live for 44 and 34 turns on Haiku 4.5 (60 ok, 15 repaired, 4 rolled back) |
 | Deadline distances by the clock, inside/home as places, weekday dates in code, measured contract (ADR 0023) | done; mock-tested, live run pending |
-| Real-model benchmark (Phase 2) | three short live sessions played; full golden-session benchmark not yet run |
+| Real-model benchmark (Phase 2) | 200-turn Uplands replay on Haiku 4.5, $1.53, flat ~5.2k billed input, recall of the five early facts at turn 200 below 90%; live full-history baseline not run |
 | `need` / attention-miss handling, delta-first experiment results | not yet implemented / not yet measured |
 | Nuxt UI, Supabase, hosted trial, wizard | later phases |
 
