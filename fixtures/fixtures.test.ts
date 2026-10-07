@@ -92,3 +92,23 @@ describe("uk-life-200 session", () => {
     expect(again.length).toBeGreaterThanOrEqual(5);
   });
 });
+
+const pirate200 = JSON.parse(readFileSync(join(dir, "pirate-200.json"), "utf8")) as Session;
+const pirateProbes = JSON.parse(readFileSync(join(dir, "pirate-200.probes.json"), "utf8")) as Probe[];
+
+describe("pirate-200 session", () => {
+  it("is 200 contiguous turns of the pirate book", () => {
+    expect(pirate200.config_id).toBe("pirate");
+    expect(pirate200.inputs).toHaveLength(200);
+    expect(pirate200.baseline.turns).toBe(200);
+    pirate200.inputs.forEach((input, i) => expect(input.turn).toBe(i + 1));
+    for (const input of pirate200.inputs) expect(input.text.trim().length).toBeGreaterThan(0);
+  });
+
+  it("asks the five early facts again after turn 200", () => {
+    const early = pirateProbes.filter((p) => p.after_turn < 200);
+    const again = pirateProbes.filter((p) => p.after_turn === 200);
+    expect(early.length).toBe(5);
+    expect(again.map((p) => p.question)).toEqual(early.map((p) => p.question));
+  });
+});
