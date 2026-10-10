@@ -220,4 +220,4 @@ Not in this repository yet: `need` / attention-miss handling as a second call, a
 | Why a given rule exists | [`adr/`](./adr/), numbered in the order the decision was made |
 | How to work in the repo | [`../AGENTS.md`](../AGENTS.md) |
 | Commands | [`../README.md`](../README.md) |
-| What a game costs, and the gem prices | [`ECONOMICS.md`](./ECONOMICS.md) |
+| What a save costs, and the gem prices | [`ECONOMICS.md`](./ECONOMICS.md) |
