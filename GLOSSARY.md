@@ -28,8 +28,12 @@ _Avoid_: Credit, token, coin
 The operator of accounts and gem balances. The engine is not a host.
 _Avoid_: App, platform
 
+**Account**:
+A player's identity. It holds their gem balance and their saves.
+_Avoid_: User, login, profile
+
 **Trial**:
-The one free grant of gems to a new player.
+The free turns a player takes before they open an account. One player, not one book.
 _Avoid_: Demo, preview
 
 **Month**:

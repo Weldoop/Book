@@ -81,20 +81,12 @@ runs past that. A second save at the same planned cost still clears about $1.50.
 
 ## Free trial
 
-**30 gems, once**, on the player's balance. The save they were playing is the one they keep.
+**5 turns, once**, before the player opens an account. The grant is per player, not per book.
+The save they were playing is the one the account keeps.
 
-That is one short sitting. The sessions that already felt complete ran 34, 44, and 69 turns, so
-30 stops inside the first evening, while a thread is still open. It is long enough for the cash to
-move, for one person to remember them, and for a deadline to still be waiting.
+Five turns on Sonnet cost about **$0.10**. On Haiku, about **$0.05**. A subscriber who then plays
+out the full paid month still leaves about $3.46 on Sonnet, so one paying player covers roughly
+thirty people who take the five turns and never open an account.
 
-| Trial | Your cost |
-|---|---|
-| 30 turns on Sonnet | about $0.60 |
-| 30 turns on Haiku | about $0.27 |
-
-A subscriber who then plays out the full paid month still leaves about $3.46 on Sonnet, so one
-paying player covers roughly five people who take the 30 gems and never pay. A quiet subscriber,
-one short sitting in the paid month, covers about ten.
-
-The 30 free gems are not part of the 200. Paying adds 200 gems on top of the same save. The free
-ones do not come back.
+A repair that only fills in a missing place is part of the gem already spent. If that turn rolls
+back, the gem comes back. A balance of half a gem can ask an aside and cannot take a story turn.
