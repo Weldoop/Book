@@ -16,6 +16,10 @@ _Avoid_: Game, session, run
 One player input together with the narration released for it.
 _Avoid_: Message, prompt
 
+**Aside**:
+A question asked beside the story. It does not continue the save.
+_Avoid_: OOC, hint, help
+
 **Gem**:
 A unit of play the player holds, spent to release a turn on any of their books.
 _Avoid_: Credit, token, coin

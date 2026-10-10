@@ -46,7 +46,8 @@ The balance is the player's, not the save's, and it spends on any book. A pouch 
 
 One gem pays for one turn the player reads. A turn that rolls back and asks them to try again
 spends nothing. A repair spends nothing extra. Typing `...` spends one gem, because the world
-moves. An aside spends gems too, because it uses tokens. How many is still open.
+moves. An aside spends half a gem. It is answered from the state and the story so far, not from
+the last six turns.
 
 The count sits in the app chrome, outside the narration, so it never mixes with the character's
 cash:
@@ -60,6 +61,8 @@ You rinse the mugs and leave them on the rack. Cerys is still at the table.
 ```
 
 The harness dollar cap is not shown, and it does not end a player's save. Gems are the only limit.
+At zero the player takes no turn on any book. The saves stay where they are, and the next screen
+offers a pouch.
 
 ## Profit
 
