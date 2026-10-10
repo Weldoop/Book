@@ -25,7 +25,7 @@ is about **$1.80** on Haiku.
 
 Sonnet 4.6 is the default storyteller. Its token price is three times Haiku's, and its prefix is
 long enough to cache (the minimum is 1,024). A clean turn is closer to **2 cents** than to 3.
-Plan a 200-turn save at **$4**, and stop the month there if the model bill reaches that first.
+Plan a 200-turn save at **$4**. That figure is the expected model bill. It is not a stop. The harness cost cap is for test runs. The player is stopped by gems.
 
 A sitting of about 50 turns is about $0.45 on Haiku and about $1 on Sonnet.
 
@@ -41,12 +41,12 @@ or a repair cost.
 
 The card fee used here is 2.9% + $0.30.
 
-The month's 200 gems lapse when it renews. A pouch stays on the account until the story spends it.
-A pouch is more of the same save, not a new one.
+The month's 200 gems lapse when it renews. A pouch stays on the account until the player spends it.
+The balance is the player's, not the save's, and it spends on any book. A pouch continues the save they are in.
 
 One gem pays for one turn the player reads. A turn that rolls back and asks them to try again
-spends nothing. A repair spends nothing extra. An out-of-character question spends nothing.
-Typing `...` spends one gem, because the world moves.
+spends nothing. A repair spends nothing extra. Typing `...` spends one gem, because the world
+moves. An aside spends gems too, because it uses tokens. How many is still open.
 
 The count sits in the app chrome, outside the narration, so it never mixes with the character's
 cash:
@@ -59,12 +59,7 @@ You rinse the mugs and leave them on the rack. Cerys is still at the table.
 £13.67 | Health: Good | Swansea | Sun 4 Oct, 16:33
 ```
 
-At zero the save stays where it is. The next screen offers the pouch: the story rests here, and
-200 gems pick it up.
-
-Under the gem count, each block of 200 also stops if the model bill hits **$4**. That ceiling is
-server-side. It is what keeps a repair-heavy Sonnet save inside the margin. The player never sees
-it, and a normal save runs out of gems first.
+The harness dollar cap is not shown, and it does not end a player's save. Gems are the only limit.
 
 ## Profit
 
@@ -72,18 +67,18 @@ Profit is what you keep after the card fee and the model bill.
 
 | What they do | You keep | Model bill | Profit |
 |---|---|---|---|
-| Month, one Sonnet save that uses the whole $4 ceiling | $7.46 | $4.00 | $3.46 |
+| Month, one Sonnet save at the planned $4 cost | $7.46 | $4.00 | $3.46 |
 | Month, one Haiku save at the measured rate | $7.46 | $1.80 | $5.66 |
-| Each extra Sonnet save that uses the whole ceiling | $5.52 | $4.00 | $1.52 |
+| Each extra Sonnet save at the planned $4 cost | $5.52 | $4.00 | $1.52 |
 | Each extra Haiku save at the measured rate | $5.52 | $1.80 | $3.72 |
 | Month, one sitting of about 50 turns on Sonnet | $7.46 | $1.00 | $6.46 |
 
-$3.46 is the worst month the ceiling allows: they play the full included save on Sonnet and hit $4.
-A second save still clears about $1.50 in that same worst case.
+$3.46 is a full included save on Sonnet at the planned cost. There is no dollar stop if a save
+runs past that. A second save at the same planned cost still clears about $1.50.
 
 ## Free trial
 
-**30 gems, once**, on the save they keep if they pay.
+**30 gems, once**, on the player's balance. The save they were playing is the one they keep.
 
 That is one short sitting. The sessions that already felt complete ran 34, 44, and 69 turns, so
 30 stops inside the first evening, while a thread is still open. It is long enough for the cash to

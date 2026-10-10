@@ -1,6 +1,6 @@
 # Book
 
-A book is a world the engine can run. A save is one playthrough of a book. Gems belong to the host, not the engine.
+A book is a world the engine can run. A save is one playthrough of a book. Gems belong to the player, and the host keeps them.
 
 ## Language
 
@@ -17,7 +17,7 @@ One player input together with the narration released for it.
 _Avoid_: Message, prompt
 
 **Gem**:
-The right to have one turn released on a save.
+A unit of play the player holds, spent to release a turn on any of their books.
 _Avoid_: Credit, token, coin
 
 **Host**:
@@ -25,7 +25,7 @@ The operator of accounts and gem balances. The engine is not a host.
 _Avoid_: App, platform
 
 **Trial**:
-The one free grant of gems on a new save.
+The one free grant of gems to a new player.
 _Avoid_: Demo, preview
 
 **Month**:
@@ -33,5 +33,5 @@ A grant of gems that lapse when the membership renews.
 _Avoid_: Plan, allowance
 
 **Pouch**:
-A purchased grant of gems that stays until the save spends it.
+A purchased grant of gems that stays until the player spends it.
 _Avoid_: Pack, top-up, bolt-on
