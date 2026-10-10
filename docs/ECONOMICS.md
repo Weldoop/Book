@@ -41,8 +41,9 @@ or a repair cost.
 
 The card fee used here is 2.9% + $0.30.
 
-The month's 200 gems lapse when it renews. A pouch stays on the account until the player spends it.
-The balance is the player's, not the save's, and it spends on any book. A pouch continues the save they are in.
+The month's 200 gems lapse when it renews. They are added to any free gems still unspent, and a player
+can subscribe as soon as they have an account. A pouch stays until the player spends it, and it is
+sold only to a subscriber. The balance is the player's, not the save's, and it spends on any book.
 
 One gem pays for one turn the player reads. A turn that rolls back and asks them to try again
 spends nothing. A repair spends nothing extra. Typing `...` spends one gem, because the world
@@ -61,8 +62,8 @@ You rinse the mugs and leave them on the rack. Cerys is still at the table.
 ```
 
 The harness dollar cap is not shown, and it does not end a player's save. Gems are the only limit.
-At zero the player takes no turn on any book. The saves stay where they are, and the next screen
-offers a pouch.
+At zero the player takes no turn on any book. The saves stay where they are. Someone who is not
+subscribed is offered the month. A subscriber is offered a pouch.
 
 ## Profit
 
