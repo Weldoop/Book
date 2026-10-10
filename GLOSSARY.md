@@ -33,7 +33,7 @@ A player's identity. It holds their gem balance and their saves.
 _Avoid_: User, login, profile
 
 **Trial**:
-The free turns a player takes before they open an account. One player, not one book.
+The free gems a new player receives before a subscription. One player, not one book.
 _Avoid_: Demo, preview
 
 **Month**:
