@@ -85,9 +85,10 @@ runs past that. A second save at the same planned cost still clears about $1.50.
 ## Free trial
 
 **5 turns** before an account, then **25 more** when the account is opened. That is 30 free gems,
-once per player, not per book. Any of the first 5 still unspent stay, and the 25 are added. The
-free gems stay until they are spent. They are not the month. The save they were playing is the one
-the account keeps. After those gems, play stops until they subscribe.
+once per player, not per book. The 5 live on the device until an account claims that save. Any of
+them still unspent stay, and the 25 are added. An account that has already received its 25 cannot
+claim another device's 5. The free gems stay until they are spent. They are not the month. After
+those gems, play stops until they subscribe.
 
 Five turns on Sonnet cost about **$0.10**. All 30 cost about **$0.60**. A subscriber who then
 plays out the full paid month still leaves about $3.46 on Sonnet, so one paying player covers
