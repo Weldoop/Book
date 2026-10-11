@@ -1062,7 +1062,7 @@ and the ADR 0005 through 0026 changes; 502 tests pass.
 | Phase 2 bars at 6,000 input tokens and a 1% rollback (ADR 0024) | done; the pass line moved, the trim caps did not |
 | Reply memory, quote charges, meetup buys, honest probes (ADR 0025) | done; mock-tested |
 | Player ledger and whole-word probes (ADR 0026) | done; mock-tested |
-| Real-model benchmark (Phase 2) | three short live sessions played; full golden-session benchmark not yet run |
+| Real-model benchmark (Phase 2) | golden session on Sonnet 4.6, 11 Oct 2026, commit `9bdba80` (before ADR 0025 and 0026), $2.94 of a $3 cap: engine finished 125 turns, baseline stopped at turn 64. See `docs/benchmarks/phase2-uk-life-01.md` |
 | `need` / attention-miss handling, delta-first experiment results | not yet implemented / not yet measured |
 | Nuxt UI, Supabase, hosted trial, wizard | later phases |
 
