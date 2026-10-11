@@ -42,8 +42,8 @@ or a repair cost.
 The card fee used here is 2.9% + $0.30.
 
 The month's 200 gems lapse when it renews. They are added to any free gems still unspent, and a player
-can subscribe as soon as they have an account. While a month, free gems, and a pouch are all held,
-the month's gems are spent first. A pouch stays until the player spends it, and it is sold only to
+can subscribe as soon as they have an account. While a month, free gems, and a pouch are all held, they are spent in that order: the month, then
+the free gems, then the pouch. A pouch stays until the player spends it, and it is sold only to
 a subscriber. Gems already in a pouch can still be spent after the month lapses. A new pouch waits
 until they subscribe again. The balance is the player's, not the save's, and it spends on any book.
 

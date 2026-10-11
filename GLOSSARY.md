@@ -45,5 +45,5 @@ A player with a current month.
 _Avoid_: Member, customer
 
 **Pouch**:
-A purchased grant of gems, sold only to a subscriber, that stays until the player spends it. Gems already bought survive a lapsed month.
+A purchased grant of gems, sold only to a subscriber, that stays until the player spends it. It is spent after free gems. Gems already bought survive a lapsed month.
 _Avoid_: Pack, top-up, bolt-on
