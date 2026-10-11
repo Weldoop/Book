@@ -1,5 +1,7 @@
 # Phase 2: golden session on Sonnet 4.6
 
+**Verdict: pass.** Owner decision, 11 Oct 2026 (ADR 0027). The phase gate is met by this run. Recall at 11 of 16 and rollbacks at 1.9% of calls stay on the record as explained misses. The section 1.2 bars are unchanged.
+
 11 Oct 2026. Commit `9bdba80` (the tree before ADR 0025 and ADR 0026). Config `uk-life`, fixture `uk-life-01` (125 player lines) and its 16 recall probes.
 
 Strong model `claude-sonnet-4-6`, cheap model `claude-haiku-4-5-20251001`. Costs are the harness prices (Sonnet $3 / $15 per million input / output, cache reads $0.30; Haiku 4.5 $1 / $5, cache reads $0.10).
@@ -81,10 +83,12 @@ A strict reading that drops the two hollow passes is 9 of 16. That matches the m
 
 On the six probes the baseline also reached, the old scorer was 4 of 6 for both. The current scorer drops the baseline's milk answer, leaving the baseline at 3 of 6. The engine's milk answer still affirms the Co-op.
 
-## What the bars say to do next
+## Verdict
 
-The token curve is flat and inside 6,000 on a single call, so the miss against the old 5,000 line is the estimator, not the history. ADR 0024 already moved the pass line. The trim caps were left alone.
+Phase 2 passes on this benchmark (ADR 0027).
 
-Recall is the miss that still matters, and rollback at 1.9% of calls is over the 1% bar. ADR 0025 and ADR 0026 are the changes aimed at the recall miss. They are not in this measurement.
+The token curve is flat and inside 6,000 on a single call. The baseline's history grew past the engine between turn 40 and turn 50. Calls stayed within the cap, interludes were zero, and a single-call reply averaged 240 tokens.
+
+Recall at 11 of 16, and rollbacks at 1.9% of calls, are the explained misses. They do not leave the phase open, and they do not move the bars. ADR 0025 and ADR 0026, already in the build, are the follow-up for the lines the player said that were never stored. Re-running this fixture on that later tree is not required for the pass.
 
 The harness does not score narration quality. On the overlap, probe pass rates are close, and the baseline is the one whose prompt is still growing. Nothing in this run asks for a wider window.
