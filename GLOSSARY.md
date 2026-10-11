@@ -37,7 +37,7 @@ The free gems a new player receives before a subscription. One player, not one b
 _Avoid_: Demo, preview
 
 **Month**:
-A grant of gems that lapse when the membership renews. It is added to any free gems still unspent.
+A grant of gems that lapse when the membership renews. It is added to any free gems still unspent, and it is spent before them.
 _Avoid_: Plan, allowance
 
 **Subscriber**:
@@ -45,5 +45,5 @@ A player with a current month.
 _Avoid_: Member, customer
 
 **Pouch**:
-A purchased grant of gems, sold only to a subscriber, that stays until the player spends it.
+A purchased grant of gems, sold only to a subscriber, that stays until the player spends it. Gems already bought survive a lapsed month.
 _Avoid_: Pack, top-up, bolt-on
