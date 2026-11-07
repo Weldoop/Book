@@ -187,6 +187,16 @@ describe("uk-life specifics", () => {
     expect(config.gm_style).toMatchObject({ max_words: 90, person: "second", never_decide_for_player: true });
   });
 
+  it("puts the kitchen on the ground floor with the garden door, so the floors join up", () => {
+    const facts = (id: string) => config.seed.entities.find((entity) => entity.id === id)?.facts.join(" ") ?? "";
+    expect(facts("shared-house")).toMatch(/kitchen[^.]*ground floor/i);
+    expect(facts("shared-house")).not.toMatch(/kitchen[^.]*upper floor/i);
+    expect(facts("kitchen")).toMatch(/back door[^.]*garden/i);
+    expect(facts("back-garden")).toMatch(/off the kitchen/i);
+    expect(config.seed.entities.find((entity) => entity.id === "back-garden")?.location).toBeUndefined();
+    expect(config.seed.entities.find((entity) => entity.id === "player-room")?.aliases).toContain("upstairs");
+  });
+
   it("schedules the key weekend events", () => {
     const at = Object.fromEntries(config.events.scheduled.map((e) => [e.id, e.at]));
     expect(at["inspection-window"]).toBe("2026-10-05T10:00");

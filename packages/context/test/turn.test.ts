@@ -49,6 +49,7 @@ describe("buildTurnContext structure", () => {
     expect(contract?.text).toContain("involving minors");
     expect(contract?.text).toContain("single JSON object");
     expect(contract?.text).toContain("Refuse a trip once");
+    expect(contract?.text).toContain('No "at" when they stay');
     expect(contract?.text).toContain("ENGINE NOW is the save");
     expect(contract?.text).toContain("importance 3 is a fight");
     expect(contract?.text).toContain("would change a later scene");

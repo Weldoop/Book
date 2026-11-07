@@ -242,6 +242,100 @@ describe("the place the sentence sits in", () => {
   });
 });
 
+describe("a move nobody asked for", () => {
+  const inGarden = (): State => {
+    const state = fresh();
+    state.entities.player!.location = "garden";
+    return state;
+  };
+  const ops = (d: TurnDraft) => d.delta.map((op) => (op as { op: string }).op);
+
+  it("holds the player where they were when the input and the prose never name the room", () => {
+    const state = inGarden();
+    const d = draft({
+      narration:
+        "You come in off the garden, the back door sticking on the latch. Nia follows you down a minute later and clicks the kettle on again. 'Yes. Two teas.' Aisha Khan is already at the table, book open, mug going cold.",
+      delta: [{ op: "clock.advance", minutes: 8 }, { op: "entity.move", id: "player", location: "kitchen" }],
+      at: "kitchen",
+    });
+    expect(validateDraft(state, config(), modules, d, "ill come down, are you making the brews then").violations).toEqual([]);
+    expect(ops(d)).toEqual(["clock.advance"]);
+    expect(d.at).toBeUndefined();
+    const next = applyDraft(state, config(), modules, d, { input: "ill come down, are you making the brews then", due: [] });
+    expect(next.entities.player?.location).toBe("garden");
+  });
+
+  it("holds a bare at the same way, so materializeAt does not add the move back", () => {
+    const state = inGarden();
+    const d = draft({ narration: "'Two teas,' Nia says, and the kettle goes on.", delta: [], at: "kitchen" });
+    expect(validateDraft(state, config(), modules, d, "wait for the tea").violations).toEqual([]);
+    expect(d.at).toBeUndefined();
+    expect(ops(d)).toEqual([]);
+  });
+
+  it("keeps a move the input asked for", () => {
+    const d = draft({
+      narration: "You leave the brambles and put the kettle on.",
+      delta: [{ op: "entity.move", id: "player", location: "kitchen" }],
+    });
+    expect(validateDraft(inGarden(), config(), modules, d, "head to the kitchen and make tea").violations).toEqual([]);
+    expect(ops(d)).toEqual(["entity.move"]);
+  });
+
+  it("keeps a move when the input names the place without a trip verb", () => {
+    const d = draft({
+      narration: "You put the kettle on. Nia leans in the doorway.",
+      delta: [{ op: "entity.move", id: "player", location: "kitchen" }],
+    });
+    expect(validateDraft(inGarden(), config(), modules, d, "kitchen. tea. now.").violations).toEqual([]);
+    expect(ops(d)).toEqual(["entity.move"]);
+    const alias = draft({ narration: "You shake the mud off and go in.", delta: [{ op: "entity.move", id: "player", location: "shared-house" }] });
+    expect(validateDraft(inGarden(), config(), modules, alias, "go inside").violations).toEqual([]);
+    expect(ops(alias)).toEqual(["entity.move"]);
+  });
+
+  it("keeps a move the narration walks", () => {
+    const d = draft({
+      narration: "You wipe the shears and pad through to the kitchen. The kettle is already warm.",
+      delta: [{ op: "entity.move", id: "player", location: "kitchen" }],
+      at: "kitchen",
+    });
+    expect(validateDraft(inGarden(), config(), modules, d, "ill come down").violations).toEqual([]);
+    expect(ops(d)).toEqual(["entity.move"]);
+    expect(d.at).toBe("kitchen");
+  });
+
+  it("keeps a move to a place created this turn", () => {
+    const d = draft({
+      narration: "You follow the smell of frying onions to a van by the gate.",
+      delta: [
+        { op: "entity.create", id: "burger-van", type: "place", name: "The burger van" },
+        { op: "entity.move", id: "player", location: "burger-van" },
+      ],
+      at: "burger-van",
+    });
+    expect(validateDraft(inGarden(), config(), modules, d, "see what that smell is").violations).toEqual([]);
+    expect(ops(d)).toEqual(["entity.create", "entity.move"]);
+  });
+
+  it("leaves other people's moves alone", () => {
+    const d = draft({
+      narration: "Tomos wanders off with his mug.",
+      delta: [{ op: "entity.move", id: "1", location: "living-room" }],
+    });
+    expect(validateDraft(fresh(), config(), modules, d, "say nothing").violations).toEqual([]);
+    expect(ops(d)).toEqual(["entity.move"]);
+  });
+
+  it("does not fight the prose that does leave the room", () => {
+    const state = fresh();
+    const d = draft({ narration: "You head to the pub and order a pint.", delta: [{ op: "clock.advance", minutes: 15 }] });
+    expect(validateDraft(state, config(), modules, d, "go to the pub").violations).toEqual([]);
+    const next = applyDraft(state, config(), modules, d, { input: "go to the pub", due: [] });
+    expect(next.entities.player?.location).toBe("pub");
+  });
+});
+
 describe("stats that move with the clock", () => {
   const values = (state: State) => (state.modules.stats as { values: Record<string, number> }).values;
 
