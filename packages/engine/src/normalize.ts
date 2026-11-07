@@ -262,6 +262,14 @@ function promoteLongAdvance(config: Config, draft: TurnDraft): void {
   }
 }
 
+/** The place's name, an alias, or its id appears as a whole word, in any sentence. */
+function mentionsPlace(text: string, place: Entity): boolean {
+  return [place.name, ...place.aliases, place.id.replace(/[_-]+/g, " ")].some((name) => {
+    const needle = name.replace(/^(?:the|your|my)\s+/i, "").trim();
+    return needle.length >= 3 && new RegExp(`\\b${escapeRegExp(needle)}\\b`, "i").test(text);
+  });
+}
+
 /**
  * The narration has the player in some other known place than the move. Status follows that
  * sentence: the move and `at` are dropped, and the turn is not a silent change of room.
@@ -275,13 +283,28 @@ function alignMoveWithProse(state: State, config: Config, draft: TurnDraft): voi
   if (sitting.length === 0 || sitting.every((place) => place.id === target)) return;
   const targetEntity = state.entities[target];
   const mentioned = targetEntity
-    ? placeNamed(draft.narration, targetEntity) ||
-      [targetEntity.name, ...targetEntity.aliases, targetEntity.id.replace(/[_-]+/g, " ")].some((name) => {
-        const needle = name.replace(/^(?:the|your|my)\s+/i, "").trim();
-        return needle.length >= 3 && new RegExp(`\\b${escapeRegExp(needle)}\\b`, "i").test(draft.narration);
-      })
+    ? placeNamed(draft.narration, targetEntity) || mentionsPlace(draft.narration, targetEntity)
     : new RegExp(`\\b${escapeRegExp(target.replace(/[_-]+/g, " "))}\\b`, "i").test(draft.narration);
   if (mentioned) return;
+  if (draft.at === target) delete draft.at;
+  draft.delta = draft.delta.filter((op) => !(asRec(op)?.op === "entity.move" && asRec(op)?.id === player));
+}
+
+/**
+ * A change of room nobody asked for and the prose never walked is not a move. The player stays
+ * put unless the input asked for the trip or named the place, the narration names it, or the
+ * place is new this turn. Talk, tea, and someone else arriving leave the status line alone.
+ */
+function holdUnaskedMove(state: State, config: Config, draft: TurnDraft, input: string): void {
+  const player = config.player_id;
+  const move = draft.delta.find((op) => asRec(op)?.op === "entity.move" && asRec(op)?.id === player);
+  const moved = typeof asRec(move)?.location === "string" ? (asRec(move)?.location as string) : undefined;
+  const target = draft.at ?? moved;
+  if (!target || target === playerLocation(state, config)) return;
+  const place = state.entities[target];
+  if (!place || place.type !== "place") return;
+  if (matchesAskedPlace(state, config, input, target)) return;
+  if (mentionsPlace(input, place) || mentionsPlace(draft.narration, place)) return;
   if (draft.at === target) delete draft.at;
   draft.delta = draft.delta.filter((op) => !(asRec(op)?.op === "entity.move" && asRec(op)?.id === player));
 }
@@ -327,7 +350,8 @@ function agreeStop(state: State, config: Config, draft: TurnDraft, input: string
 /**
  * Deterministic tidying of a draft before validation. It maps a name the model wrote for someone
  * already in the save, drops a charge or a bag op the narration never performed, keeps a quoted
- * sentence, and reads the place the sentence sits in. It does not invent a purchase or a trip.
+ * sentence, holds a move nobody asked for or narrated, and reads the place the sentence sits in.
+ * It does not invent a purchase or a trip.
  * The one edit to prose, besides restoring a player quote, is a distance to a dated thread
  * ("five hours away") corrected by the clock.
  */
@@ -343,6 +367,7 @@ export function normalizeDraft(state: State, config: Config, draft: TurnDraft, i
   fillOrderedAt(state, config, draft, input);
   alignMoveWithProse(state, config, draft);
   agreeStop(state, config, draft, input);
+  holdUnaskedMove(state, config, draft, input);
   inferAt(state, config, draft);
   promoteLongAdvance(config, draft);
   snapStatedClock(state, config, draft);

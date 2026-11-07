@@ -380,12 +380,18 @@ describe("travel and place", () => {
     expect(stepped.violations.map((v) => v.code)).toContain("arrived_elsewhere");
   });
 
-  it("moves the player when the draft sets at, and leaves a turn with no at where it is", () => {
+  it("moves the player when the draft sets at and the prose is there, and leaves a turn with no at where it is", () => {
     const cfg = config();
-    const told = draft({ at: "kitchen" });
+    const told = draft({ narration: "The kitchen is cold and the kettle is empty.", at: "kitchen" });
     expect(validateDraft(fresh(), cfg, modules, told, "Look around").violations).toEqual([]);
     const moved = applyDraft(fresh(), cfg, modules, told, { input: "Look around", due: [] });
     expect(moved.entities.player?.location).toBe("kitchen");
+
+    const unspoken = draft({ at: "kitchen" });
+    expect(validateDraft(fresh(), cfg, modules, unspoken, "Look around").violations).toEqual([]);
+    expect(unspoken.at).toBeUndefined();
+    const held = applyDraft(fresh(), cfg, modules, unspoken, { input: "Look around", due: [] });
+    expect(held.entities.player?.location).toBe("room");
 
     const notAPlace = validateDraft(fresh(), cfg, modules, draft({ at: "player" }), "Look around");
     expect(notAPlace.violations.map((v) => v.code)).toEqual(["location_mismatch"]);
