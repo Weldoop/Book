@@ -503,7 +503,7 @@
         ],
         "facts": [
           "A rented shared student house in Uplands, Swansea, let through a letting agency.",
-          "Kitchen and shared living space are on the upper floor; the back garden is overgrown."
+          "Two floors. The hall, living room and kitchen are on the ground floor; the bedrooms and bathroom are upstairs. The back door is in the kitchen and opens onto the garden."
         ],
         "tags": [
           "home"
@@ -532,7 +532,8 @@
         "name": "The kitchen",
         "location": "shared-house",
         "facts": [
-          "Shared kitchen with a fridge everyone claims to label."
+          "Shared kitchen with a fridge everyone claims to label.",
+          "Ground floor, at the back of the house. The back door to the garden is here and sticks on the latch."
         ],
         "tags": [
           "common-room"
@@ -550,7 +551,7 @@
         ],
         "location": "shared-house",
         "facts": [
-          "Sofa, a coffee table nobody wipes, the telly, and whoever is avoiding their room."
+          "Ground floor, at the front. Sofa, a coffee table nobody wipes, the telly, and whoever is avoiding their room."
         ],
         "tags": [
           "common-room"
@@ -563,7 +564,7 @@
         "aliases": ["shower", "the shower"],
         "location": "shared-house",
         "facts": [
-          "Shared bathroom with a shower of unpredictable temperature."
+          "Upstairs. Shared bathroom with a shower of unpredictable temperature."
         ],
         "tags": [
           "common-room"
@@ -579,7 +580,7 @@
           "out the back"
         ],
         "facts": [
-          "Behind the house on the Uplands road. Overgrown with brambles and a tired fence and bench; there is a shed or outhouse for storage."
+          "Behind the house on the Uplands road, through the back door off the kitchen. Overgrown with brambles and a tired fence and bench; there is a shed or outhouse for storage."
         ],
         "tags": [
           "outdoors"
