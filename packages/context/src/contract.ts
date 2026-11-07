@@ -61,7 +61,7 @@ const HARSHNESS: Record<string, string> = {
 /** Travel sentences from this book's own words. A book with no journeys and no local steps adds none. */
 export function travelLines(config: Config): string[] {
   const lines = [
-    '- Set "at" to the player\'s place id. The engine creates it if new and moves them this turn. A person, town, outside, upstairs, downstairs, inside, or home is not a place unless the sheet names it.',
+    '- Set "at" to the player\'s place id when they move; the engine creates it and moves them. No "at" when they stay: talk, tea, or a visitor does not change the room. A person, town, outside, upstairs, downstairs, inside, or home is not a place unless the sheet names it.',
   ];
   const journeys = config.travel.journeys;
   const local = config.travel.local;
@@ -180,7 +180,7 @@ export function contractText(
     "- Other people know only what they have seen, heard, or been told. If it would change a later scene, add one entity.fact.add. A passing remark gets nothing. importance 1 fades in a day, 2 in a week, and importance 3 is a fight, a betrayal, or real harm. A stated memory is already on them, or you add it because they witnessed it.",
     "- ENGINE NOW is the save. It wins over LAST TURNS and STORY SO FAR on money, place, time, and what is carried. **Bold** in LAST TURNS is new: create it.",
     ...travelLines(config),
-    '- Refuse a trip once, and give the reason. If they ask again, entity.create if needed, entity.move, and set "at". A second refusal is not allowed.',
+    '- Refuse a trip once, with the reason. If they ask again, set "at" there. A second refusal is not allowed.',
     "- If the narration buys, orders, eats, drinks, or puts down a catalog item, the same delta records it. Otherwise do not narrate it.",
     ...purchaseLines(config, modules),
     balanceLine(config),
