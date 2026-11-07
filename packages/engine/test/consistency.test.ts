@@ -107,6 +107,93 @@ const statsModule: Module = {
 
 const modules = [coreModule, inventoryModule, statsModule];
 
+function withNiaAtHome(): State {
+  const state = fresh();
+  state.entities.kitchen = { ...state.entities.kitchen!, location: "shared-house" };
+  state.entities.player = { ...state.entities.player!, location: "kitchen" };
+  state.entities.nia = {
+    ...state.entities.player!,
+    id: "nia",
+    name: "Nia Davies",
+    aliases: [],
+    location: "shared-house",
+  };
+  return state;
+}
+
+describe("NPC location consistency", () => {
+  it("rejects an answer that sends a person out of their canonical place without moving them", () => {
+    const result = validateDraft(
+      withNiaAtHome(),
+      config(),
+      modules,
+      draft({
+        narration:
+          "You ask where Nia is. Tomos doesn't look up. \"Haven't seen her. Coat's off the hook, so she's out. She does Saturdays sometimes.\"",
+      }),
+      "Ask where Nia is",
+    );
+
+    expect(result.violations).toContainEqual(
+      expect.objectContaining({ code: "npc_location_contradiction", severity: "game_breaking" }),
+    );
+  });
+
+  it("accepts the answer when the delta moves the person outside the house", () => {
+    const result = validateDraft(
+      withNiaAtHome(),
+      config(),
+      modules,
+      draft({
+        narration: "You ask where Nia is. Tomos says, \"She's out at work until four.\"",
+        delta: [
+          { op: "entity.create", id: "nia-work", type: "place", name: "Nia's workplace" },
+          { op: "entity.move", id: "nia", location: "nia-work" },
+        ],
+      }),
+      "Ask where Nia is",
+    );
+
+    expect(result.violations).toEqual([]);
+  });
+
+  it("rejects a direct location contradiction outside a where question", () => {
+    const result = validateDraft(
+      withNiaAtHome(),
+      config(),
+      modules,
+      draft({ narration: "Tomos checks the hook. \"Nia is out for the day.\"" }),
+      "Ask whether anyone wants tea",
+    );
+
+    expect(result.violations.map((violation) => violation.code)).toContain("npc_location_contradiction");
+  });
+
+  it("allows an answer that keeps the person elsewhere inside the house", () => {
+    const result = validateDraft(
+      withNiaAtHome(),
+      config(),
+      modules,
+      draft({ narration: "You ask where Nia is. Tomos shrugs. \"Not in here. She may be upstairs.\"" }),
+      "Ask where Nia is",
+    );
+
+    expect(result.violations).toEqual([]);
+  });
+
+  it("does not mistake running out of an item for leaving", () => {
+    const result = validateDraft(
+      withNiaAtHome(),
+      config(),
+      modules,
+      draft({ narration: "You ask where Nia is. Tomos says, \"She's out of oat milk, so she may be upstairs.\"" }),
+      "Ask where Nia is",
+    );
+
+    expect(result.violations).toEqual([]);
+  });
+});
+
 describe("travel and place", () => {
   it("rejects a move to an existing place that is not where the player asked to go", () => {
     const res = validateDraft(

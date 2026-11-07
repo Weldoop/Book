@@ -1,4 +1,4 @@
-import type { Config, Op, State, TurnDraft, Violation } from "@book/schema";
+import type { Config, Entity, Op, State, TurnDraft, Violation } from "@book/schema";
 import { catalogItems } from "./catalog.ts";
 import { playerLocation } from "./core.ts";
 import { sharedContentWords } from "./threads.ts";
@@ -368,6 +368,72 @@ function withinPlace(state: State, id: string | null, target: string): boolean {
     current = current.location ? state.entities[current.location] : undefined;
   }
   return false;
+}
+
+function outermostPlace(state: State, id: string | null): string | null {
+  let current = id ? state.entities[id] : undefined;
+  let outermost = current?.id ?? null;
+  const seen = new Set<string>();
+  while (current?.location && !seen.has(current.id)) {
+    seen.add(current.id);
+    const parent = state.entities[current.location];
+    if (!parent) break;
+    current = parent;
+    outermost = current.id;
+  }
+  return outermost;
+}
+
+function personInputNames(name: string, aliases: string[]): string[] {
+  const words = norm(name).split(" ").filter((word) => word.length >= 3);
+  return [...new Set([norm(name), ...words, ...aliases.map(norm)].filter((label) => label.length >= 3))];
+}
+
+function namedPerson(state: State, config: Config, input: string): Entity | null {
+  const hay = norm(input);
+  const matches = Object.values(state.entities).filter(
+    (entity) =>
+      entity.type === "person" &&
+      entity.id !== config.player_id &&
+      personInputNames(entity.name, entity.aliases).some((label) => hasWord(hay, label)),
+  );
+  return matches.length === 1 ? (matches[0] ?? null) : null;
+}
+
+function saysPersonIsAway(narration: string, person: Entity, allowPronoun: boolean): boolean {
+  const names = personInputNames(person.name, person.aliases).map(escapeRegExp);
+  const subjects = allowPronoun ? [...names, "he", "she", "they"] : names;
+  if (subjects.length === 0) return false;
+  const subject = subjects.join("|");
+  return new RegExp(
+    `\\b(?:${subject})\\s*(?:is|are|'s|'re)\\s+(?:away|at work|not home|out(?!\\s+(?:of|cold)\\b))\\b|` +
+      `\\b(?:${subject})\\s*(?:has|have|'s|'ve)\\s+(?:gone out|gone to work|left(?:\\s+the\\s+house)?)\\b`,
+    "i",
+  ).test(narration);
+}
+
+function checkNpcLocation(before: State, after: State, config: Config, draft: TurnDraft, input: string): Violation[] {
+  const playerRoot = outermostPlace(before, before.entities[config.player_id]?.location ?? null);
+  if (!playerRoot) return [];
+  const asked =
+    /\bwhere(?:'s|\s+is|\s+are|\s+was|\s+were)?\b/i.test(input) ? namedPerson(before, config, input) : null;
+  for (const person of Object.values(before.entities)) {
+    if (person.type !== "person" || person.id === config.player_id || !person.location) continue;
+    if (!withinPlace(before, person.location, playerRoot)) continue;
+    const afterLocation = after.entities[person.id]?.location ?? null;
+    if (!afterLocation || !withinPlace(after, afterLocation, playerRoot)) continue;
+    if (!saysPersonIsAway(draft.narration, person, asked?.id === person.id)) continue;
+    const place = before.entities[person.location]?.name ?? person.location;
+    const root = before.entities[playerRoot]?.name ?? playerRoot;
+    return [
+      violation(
+        "game_breaking",
+        "npc_location_contradiction",
+        `The narration says ${person.name} is out or away, but engine state still places '${person.id}' at ${place} inside ${root}. Move '${person.id}' with entity.move to a place outside '${playerRoot}' (creating that place first if needed), or rewrite the answer to keep them inside '${playerRoot}'.`,
+      ),
+    ];
+  }
+  return [];
 }
 
 function checkTravel(before: State, after: State, config: Config, draft: TurnDraft, input: string, applied: Op[]): Violation[] {
@@ -1503,7 +1569,7 @@ export function unstatedItemIds(state: State, config: Config, narration: string,
   return out;
 }
 
-/** Checks that run after a legal delta: place, travel, clock, and catalog items. They do not invent ops. */
+/** Checks that run after a legal delta: locations, travel, clock, and catalog items. They do not invent ops. */
 export function consistencyViolations(
   before: State,
   after: State,
@@ -1515,6 +1581,7 @@ export function consistencyViolations(
   return [
     ...checkAt(after, config, draft),
     ...checkTravel(before, after, config, draft, input, applied),
+    ...checkNpcLocation(before, after, config, draft, input),
     ...checkClock(before, after, config, draft),
     ...checkNarratedCharge(config, draft, applied),
     ...checkItems(before, after, config, draft, applied, input),
