@@ -1079,6 +1079,7 @@ and the ADR 0005 through 0029 changes; 520 tests pass.
 | Reply memory, quote charges, meetup buys, honest probes (ADR 0025) | done; mock-tested |
 | Player ledger and whole-word probes (ADR 0026) | done; mock-tested |
 | Real-model benchmark (Phase 2) | three short live sessions played; full golden-session benchmark not yet run |
+| 200-turn replays on Haiku 4.5 (7 Oct 2026, before ADR 0025 and ADR 0026) | recorded in `fixtures/golden-sessions/*-200.haiku.json`. Uplands $1.53, a single call flat at about 5.2k billed input; pirate $1.62, turn 200 at 5,544 billed. Early-fact recall at turn 200 below 90% on both. Live full-history baseline not run at 200 turns |
 | `need` / attention-miss handling, delta-first experiment results | not yet implemented / not yet measured |
 | Nuxt play app and per-person Supabase saves (ADR 0028) | built; tester gate not yet run. The phone console is unchanged |
 | Hosted trial, wizard | later phases |

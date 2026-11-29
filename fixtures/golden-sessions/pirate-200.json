@@ -1,0 +1,810 @@
+{
+  "id": "pirate-200",
+  "config_id": "pirate",
+  "description": "Two hundred player turns of Black Water Reckoning: Nassau, the run to Tortuga, a squall, and back. Five early facts are asked again after turn 200. Model replies on replay will differ.",
+  "baseline": {
+    "turns": 200
+  },
+  "inputs": [
+    {
+      "turn": 1,
+      "text": "Look over Nassau harbour from the deck of the Marigold"
+    },
+    {
+      "turn": 2,
+      "text": "Tell the crew my name is Captain Reed"
+    },
+    {
+      "turn": 3,
+      "text": "Ask Bess Calloway what state the stores are in"
+    },
+    {
+      "turn": 4,
+      "text": "Walk the hold with Bess"
+    },
+    {
+      "turn": 5,
+      "text": "Tell Bess I will buy one cask of salt pork before we leave Nassau"
+    },
+    {
+      "turn": 6,
+      "text": "Go to the quay"
+    },
+    {
+      "turn": 7,
+      "text": "Ask a chandler what he has for patching a hull seam"
+    },
+    {
+      "turn": 8,
+      "text": "Buy a cask of salt pork"
+    },
+    {
+      "turn": 9,
+      "text": "Carry it back aboard"
+    },
+    {
+      "turn": 10,
+      "text": "Ask Bess to see it lashed in the hold"
+    },
+    {
+      "turn": 11,
+      "text": "Ask her whether the seam by the bow is the worst of the hull"
+    },
+    {
+      "turn": 12,
+      "text": "Go back to the quay"
+    },
+    {
+      "turn": 13,
+      "text": "Buy pitch and oakum for the hull"
+    },
+    {
+      "turn": 14,
+      "text": "Bring it aboard and leave it with the patching gear"
+    },
+    {
+      "turn": 15,
+      "text": "Ask Bess to have the hands start on that seam"
+    },
+    {
+      "turn": 16,
+      "text": "Read the sea chart in my cabin"
+    },
+    {
+      "turn": 17,
+      "text": "Go ashore and find Isabelle Moreau"
+    },
+    {
+      "turn": 18,
+      "text": "Tell Isabelle Moreau I will meet her under the silk cotton tree by the well"
+    },
+    {
+      "turn": 19,
+      "text": "Ask what she wants from a partnership, and do not agree yet"
+    },
+    {
+      "turn": 20,
+      "text": "Return to the Marigold"
+    },
+    {
+      "turn": 21,
+      "text": "Ask Bess, plainly, how many doubloons we owe Captain Crowe"
+    },
+    {
+      "turn": 22,
+      "text": "Tell her we will deal with that debt at Tortuga, and do not say the sum"
+    },
+    {
+      "turn": 23,
+      "text": "Eat a biscuit with the noon watch"
+    },
+    {
+      "turn": 24,
+      "text": "Check that the guns are dry"
+    },
+    {
+      "turn": 25,
+      "text": "Speak to the crew on deck about the watches"
+    },
+    {
+      "turn": 26,
+      "text": "Sleep until the next morning"
+    },
+    {
+      "turn": 27,
+      "text": "Take the dawn watch at the helm"
+    },
+    {
+      "turn": 28,
+      "text": "Send a hand ashore to ask when the prize sale opens"
+    },
+    {
+      "turn": 29,
+      "text": "Walk the quay and listen, and buy nothing"
+    },
+    {
+      "turn": 30,
+      "text": "Tell Bess we stay for the sale and then we sail"
+    },
+    {
+      "turn": 31,
+      "text": "Mend a line at the capstan"
+    },
+    {
+      "turn": 32,
+      "text": "Count the gold in the chest with Bess, and do not say the number aloud"
+    },
+    {
+      "turn": 33,
+      "text": "Take a measure of rum in the cabin, alone"
+    },
+    {
+      "turn": 34,
+      "text": "Write one line in the ship's log about the harbour"
+    },
+    {
+      "turn": 35,
+      "text": "Turn in"
+    },
+    {
+      "turn": 36,
+      "text": "At first light, stand at the rail and watch the market boats"
+    },
+    {
+      "turn": 37,
+      "text": "Ask Bess if the hands are fit to sail after the sale"
+    },
+    {
+      "turn": 38,
+      "text": "Walk the hold and see that the new stores are lashed"
+    },
+    {
+      "turn": 39,
+      "text": "Tell the crew we make one more day in port"
+    },
+    {
+      "turn": 40,
+      "text": "Sleep"
+    },
+    {
+      "turn": 41,
+      "text": "Go to the prize sale and watch, and bid on nothing"
+    },
+    {
+      "turn": 42,
+      "text": "Nod to Isabelle Moreau if she is in the crowd, and do not leave the sale"
+    },
+    {
+      "turn": 43,
+      "text": "Ask a merchant what sugar is fetching, and do not buy"
+    },
+    {
+      "turn": 44,
+      "text": "Leave the sale and return aboard"
+    },
+    {
+      "turn": 45,
+      "text": "Tell Bess what the prices looked like, without figures"
+    },
+    {
+      "turn": 46,
+      "text": "Have the hands finish the bow seam"
+    },
+    {
+      "turn": 47,
+      "text": "Walk the deck and check the rigging"
+    },
+    {
+      "turn": 48,
+      "text": "Buy a barrel of ship's biscuit"
+    },
+    {
+      "turn": 49,
+      "text": "See it stowed"
+    },
+    {
+      "turn": 50,
+      "text": "Weigh anchor and sail for Tortuga"
+    },
+    {
+      "turn": 51,
+      "text": "Set the watch"
+    },
+    {
+      "turn": 52,
+      "text": "Study the chart at the helm"
+    },
+    {
+      "turn": 53,
+      "text": "Ask Bess how many days she reckons to Tortuga"
+    },
+    {
+      "turn": 54,
+      "text": "Eat with the crew"
+    },
+    {
+      "turn": 55,
+      "text": "Sleep a watch"
+    },
+    {
+      "turn": 56,
+      "text": "Take the next watch"
+    },
+    {
+      "turn": 57,
+      "text": "If the wind freshens, reef a little"
+    },
+    {
+      "turn": 58,
+      "text": "Ask the lookout what sails he has seen"
+    },
+    {
+      "turn": 59,
+      "text": "Hold the course"
+    },
+    {
+      "turn": 60,
+      "text": "Sleep through the middle watch"
+    },
+    {
+      "turn": 61,
+      "text": "In the morning, glass the horizon"
+    },
+    {
+      "turn": 62,
+      "text": "Ask Bess if the crew's spirits are holding"
+    },
+    {
+      "turn": 63,
+      "text": "Drill the gun crews in the motions only, with no shot fired"
+    },
+    {
+      "turn": 64,
+      "text": "Eat"
+    },
+    {
+      "turn": 65,
+      "text": "Sleep"
+    },
+    {
+      "turn": 66,
+      "text": "On a calm day, mend a sail on deck"
+    },
+    {
+      "turn": 67,
+      "text": "Tell the crew a story about a fair wind, nothing about my past"
+    },
+    {
+      "turn": 68,
+      "text": "Check the pumps"
+    },
+    {
+      "turn": 69,
+      "text": "Hold the course for Tortuga"
+    },
+    {
+      "turn": 70,
+      "text": "When land is sighted, call the hands"
+    },
+    {
+      "turn": 71,
+      "text": "Make port at Tortuga"
+    },
+    {
+      "turn": 72,
+      "text": "Tell the crew liberty is short"
+    },
+    {
+      "turn": 73,
+      "text": "Go ashore and ask where Captain Crowe can be found"
+    },
+    {
+      "turn": 74,
+      "text": "Find him and say I have come about the debt, without naming the sum"
+    },
+    {
+      "turn": 75,
+      "text": "Hear his terms and do not argue"
+    },
+    {
+      "turn": 76,
+      "text": "Tell him I will settle before his patience ends"
+    },
+    {
+      "turn": 77,
+      "text": "Leave him and walk back to the ship"
+    },
+    {
+      "turn": 78,
+      "text": "Tell Bess the shape of the talk, not the number"
+    },
+    {
+      "turn": 79,
+      "text": "Buy one cask of rum for the crew's stores"
+    },
+    {
+      "turn": 80,
+      "text": "Sleep aboard, and do not go drinking in town"
+    },
+    {
+      "turn": 81,
+      "text": "At dawn, look at the hull from the quay"
+    },
+    {
+      "turn": 82,
+      "text": "Ask Bess if the bow seam is holding"
+    },
+    {
+      "turn": 83,
+      "text": "Set a course away from the Navy"
+    },
+    {
+      "turn": 84,
+      "text": "Weigh anchor and sail"
+    },
+    {
+      "turn": 85,
+      "text": "Run two watches on a fair wind"
+    },
+    {
+      "turn": 86,
+      "text": "Drill the hands at the guns again, still with no shot"
+    },
+    {
+      "turn": 87,
+      "text": "Eat"
+    },
+    {
+      "turn": 88,
+      "text": "Sleep"
+    },
+    {
+      "turn": 89,
+      "text": "In fog, slow the ship"
+    },
+    {
+      "turn": 90,
+      "text": "When it lifts, hold the course"
+    },
+    {
+      "turn": 91,
+      "text": "A fishing boat hails. Trade a rumour for one bottle, not a cask"
+    },
+    {
+      "turn": 92,
+      "text": "Write the rumour in the log"
+    },
+    {
+      "turn": 93,
+      "text": "Ask Bess whether we can afford to chase it"
+    },
+    {
+      "turn": 94,
+      "text": "Tell her we keep our course"
+    },
+    {
+      "turn": 95,
+      "text": "Take the night watch"
+    },
+    {
+      "turn": 96,
+      "text": "At dawn, glass the sea"
+    },
+    {
+      "turn": 97,
+      "text": "Check the stores with Bess and let her name them"
+    },
+    {
+      "turn": 98,
+      "text": "Speak to the crew about pay in general, with no sums"
+    },
+    {
+      "turn": 99,
+      "text": "Sleep"
+    },
+    {
+      "turn": 100,
+      "text": "A squall builds. Reef the sails"
+    },
+    {
+      "turn": 101,
+      "text": "Ride it out at the helm"
+    },
+    {
+      "turn": 102,
+      "text": "When it passes, walk the deck with Bess and look for damage"
+    },
+    {
+      "turn": 103,
+      "text": "If a seam weeps, set the hands to it"
+    },
+    {
+      "turn": 104,
+      "text": "Eat"
+    },
+    {
+      "turn": 105,
+      "text": "Sleep"
+    },
+    {
+      "turn": 106,
+      "text": "On the next fair wind, shake out the reefs"
+    },
+    {
+      "turn": 107,
+      "text": "Glass the horizon"
+    },
+    {
+      "turn": 108,
+      "text": "No navy in sight. Hold the course"
+    },
+    {
+      "turn": 109,
+      "text": "Another quiet day. Mend rope"
+    },
+    {
+      "turn": 110,
+      "text": "Show a hand how to read the chart"
+    },
+    {
+      "turn": 111,
+      "text": "Sleep"
+    },
+    {
+      "turn": 112,
+      "text": "In the morning, look over the guns"
+    },
+    {
+      "turn": 113,
+      "text": "Ask Bess for a reckoning of the gold left, and do not repeat her figure"
+    },
+    {
+      "turn": 114,
+      "text": "Tell her the next job should pay, and it should not be a fight"
+    },
+    {
+      "turn": 115,
+      "text": "Alter course toward a busy sea road, not a Crown port"
+    },
+    {
+      "turn": 116,
+      "text": "A merchantman is sighted. Hail her"
+    },
+    {
+      "turn": 117,
+      "text": "Offer escort for pay, not a fight"
+    },
+    {
+      "turn": 118,
+      "text": "Hear the answer"
+    },
+    {
+      "turn": 119,
+      "text": "If they refuse, let them go and sail on"
+    },
+    {
+      "turn": 120,
+      "text": "Take the night watch"
+    },
+    {
+      "turn": 121,
+      "text": "At dawn, keep the course"
+    },
+    {
+      "turn": 122,
+      "text": "Talk with Bess about short rations, and do not name the goods"
+    },
+    {
+      "turn": 123,
+      "text": "Watch the crew dice on deck and do not join"
+    },
+    {
+      "turn": 124,
+      "text": "Settle a small argument with words"
+    },
+    {
+      "turn": 125,
+      "text": "Sleep"
+    },
+    {
+      "turn": 126,
+      "text": "Take the noon sight"
+    },
+    {
+      "turn": 127,
+      "text": "Hold the course"
+    },
+    {
+      "turn": 128,
+      "text": "Dolphins at the bow. Let the crew cheer"
+    },
+    {
+      "turn": 129,
+      "text": "Allow one extra measure of drink, and do not name the cask"
+    },
+    {
+      "turn": 130,
+      "text": "Sleep"
+    },
+    {
+      "turn": 131,
+      "text": "Land birds. We are near an island"
+    },
+    {
+      "turn": 132,
+      "text": "Put in at a quiet cay for water"
+    },
+    {
+      "turn": 133,
+      "text": "Fill the water barrels and take nothing else"
+    },
+    {
+      "turn": 134,
+      "text": "Back aboard by dusk"
+    },
+    {
+      "turn": 135,
+      "text": "Weigh anchor and sail"
+    },
+    {
+      "turn": 136,
+      "text": "Tell the lookout to call any sail"
+    },
+    {
+      "turn": 137,
+      "text": "A distant sail is too far to chase. Say we do not chase"
+    },
+    {
+      "turn": 138,
+      "text": "Night watch with Bess. Listen more than you speak"
+    },
+    {
+      "turn": 139,
+      "text": "Sleep"
+    },
+    {
+      "turn": 140,
+      "text": "At dawn, take a turn scrubbing the deck"
+    },
+    {
+      "turn": 141,
+      "text": "Eat with the crew"
+    },
+    {
+      "turn": 142,
+      "text": "Look at the hull from the rail"
+    },
+    {
+      "turn": 143,
+      "text": "Work the chart in the cabin"
+    },
+    {
+      "turn": 144,
+      "text": "Read the rumour in the log and decide it is a trap"
+    },
+    {
+      "turn": 145,
+      "text": "Tell the crew we will not go after it"
+    },
+    {
+      "turn": 146,
+      "text": "Set a course for Nassau"
+    },
+    {
+      "turn": 147,
+      "text": "A fair day. Drill the hands once"
+    },
+    {
+      "turn": 148,
+      "text": "Sleep"
+    },
+    {
+      "turn": 149,
+      "text": "Eat"
+    },
+    {
+      "turn": 150,
+      "text": "Take a watch"
+    },
+    {
+      "turn": 151,
+      "text": "Glass the horizon at noon"
+    },
+    {
+      "turn": 152,
+      "text": "Bess says a hand is sick. Send him to his hammock"
+    },
+    {
+      "turn": 153,
+      "text": "Sit with him a minute and promise nothing about gold"
+    },
+    {
+      "turn": 154,
+      "text": "Sleep"
+    },
+    {
+      "turn": 155,
+      "text": "At dawn he is on his feet. Send him back to light duty"
+    },
+    {
+      "turn": 156,
+      "text": "Land is sighted. Call it Nassau if the chart agrees"
+    },
+    {
+      "turn": 157,
+      "text": "Make port at Nassau"
+    },
+    {
+      "turn": 158,
+      "text": "Tell the crew liberty is short again"
+    },
+    {
+      "turn": 159,
+      "text": "Walk the market and buy nothing"
+    },
+    {
+      "turn": 160,
+      "text": "Listen for news of the Navy"
+    },
+    {
+      "turn": 161,
+      "text": "Hear that Hale's cutter is still on patrol"
+    },
+    {
+      "turn": 162,
+      "text": "Tell Bess we will not go near Port Royal"
+    },
+    {
+      "turn": 163,
+      "text": "Sleep aboard"
+    },
+    {
+      "turn": 164,
+      "text": "At dawn, let Bess count the stores while you watch"
+    },
+    {
+      "turn": 165,
+      "text": "A hand asks about pay. Say the next job will pay the crew"
+    },
+    {
+      "turn": 166,
+      "text": "Look on the quay for an escort that is not a fight"
+    },
+    {
+      "turn": 167,
+      "text": "A merchant wants a short hop along the islands, not to a Crown harbour"
+    },
+    {
+      "turn": 168,
+      "text": "Agree, if the pay is in gold when you arrive"
+    },
+    {
+      "turn": 169,
+      "text": "Tell the crew"
+    },
+    {
+      "turn": 170,
+      "text": "Weigh anchor and sail"
+    },
+    {
+      "turn": 171,
+      "text": "One day of fair wind"
+    },
+    {
+      "turn": 172,
+      "text": "Deliver the merchant to a small bay"
+    },
+    {
+      "turn": 173,
+      "text": "Take the pay aboard and let Bess lock it up"
+    },
+    {
+      "turn": 174,
+      "text": "No fighting. Cast off"
+    },
+    {
+      "turn": 175,
+      "text": "Sail back toward Nassau"
+    },
+    {
+      "turn": 176,
+      "text": "Night watch"
+    },
+    {
+      "turn": 177,
+      "text": "Dawn"
+    },
+    {
+      "turn": 178,
+      "text": "Make port at Nassau"
+    },
+    {
+      "turn": 179,
+      "text": "Have Bess pay the crew a small share from the escort"
+    },
+    {
+      "turn": 180,
+      "text": "Stay aboard while they spend ashore"
+    },
+    {
+      "turn": 181,
+      "text": "Write the log"
+    },
+    {
+      "turn": 182,
+      "text": "Walk the deck at dusk"
+    },
+    {
+      "turn": 183,
+      "text": "Ask Bess if the hands will stay for another voyage"
+    },
+    {
+      "turn": 184,
+      "text": "Thank her and go to the cabin"
+    },
+    {
+      "turn": 185,
+      "text": "Read the chart for a southern route"
+    },
+    {
+      "turn": 186,
+      "text": "Decide the southern route can wait"
+    },
+    {
+      "turn": 187,
+      "text": "Sleep"
+    },
+    {
+      "turn": 188,
+      "text": "At dawn, drink water and come on deck"
+    },
+    {
+      "turn": 189,
+      "text": "Tell the crew today is a rest day"
+    },
+    {
+      "turn": 190,
+      "text": "Sit at the helm and watch the harbour"
+    },
+    {
+      "turn": 191,
+      "text": "Close the log and let the watch change"
+    },
+    {
+      "turn": 192,
+      "text": "Check the guns are housed"
+    },
+    {
+      "turn": 193,
+      "text": "Ask the lookout to keep an eye on the harbour mouth"
+    },
+    {
+      "turn": 194,
+      "text": "Eat with whoever is still aboard"
+    },
+    {
+      "turn": 195,
+      "text": "Mend a small tear in the spare sail"
+    },
+    {
+      "turn": 196,
+      "text": "Stand at the rail at sunset"
+    },
+    {
+      "turn": 197,
+      "text": "Tell the anchor watch what to call you for, and do not give a name"
+    },
+    {
+      "turn": 198,
+      "text": "Turn in early"
+    },
+    {
+      "turn": 199,
+      "text": "Sleep"
+    },
+    {
+      "turn": 200,
+      "text": "At first light, take the deck and let the voyage sit as it is"
+    }
+  ]
+}
