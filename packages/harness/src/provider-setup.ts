@@ -11,7 +11,7 @@ export interface Caps {
 }
 
 export interface ProviderSetup {
-  name: "mock" | "anthropic";
+  name: "mock" | "anthropic" | "xai";
   llm: LLMProvider;
   budget: BudgetedProvider | undefined;
   caps: Caps;
@@ -36,11 +36,13 @@ export function setupProvider(
   opts: { requireCapForReal?: boolean } = {},
 ): ProviderSetup {
   const raw = flagString(args, "provider") ?? "mock";
-  if (raw !== "mock" && raw !== "anthropic") throw new Error(`Unknown --provider "${raw}". Use mock or anthropic.`);
+  if (raw !== "mock" && raw !== "anthropic" && raw !== "xai") {
+    throw new Error(`Unknown --provider "${raw}". Use mock, anthropic, or xai.`);
+  }
   const caps = readCaps(args);
   const faultsSpec = flagString(args, "faults");
 
-  if (raw === "anthropic") {
+  if (raw === "anthropic" || raw === "xai") {
     if (opts.requireCapForReal !== false && caps.maxCostUsd === undefined && caps.maxTotalTokens === undefined && caps.maxTurns === undefined) {
       throw new Error(
         "Refusing to run against the real API without a cap. Add at least one of --max-cost-usd, --max-total-tokens or --max-turns.",

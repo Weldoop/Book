@@ -83,7 +83,8 @@ export class XaiProvider implements LLMProvider {
 
   constructor(opts: XaiProviderOptions = {}) {
     this.env = opts.env ?? process.env;
-    const key = opts.apiKey ?? this.env.XAI_API_KEY;
+    // Cursor secrets may inject the key as `Xapi` rather than `XAI_API_KEY`.
+    const key = opts.apiKey ?? this.env.XAI_API_KEY ?? this.env.Xapi;
     if (!key || key.trim() === "") {
       throw new LLMError("XAI_API_KEY is not set. Export it in your shell to use the xai provider.");
     }

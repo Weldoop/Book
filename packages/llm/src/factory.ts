@@ -27,7 +27,7 @@ export function createProvider(
     return new AnthropicProvider({ ...opts.anthropic, env });
   }
   if (name === "xai") {
-    if (!env.XAI_API_KEY && !opts.xai?.apiKey) {
+    if (!env.XAI_API_KEY && !env.Xapi && !opts.xai?.apiKey) {
       throw new Error("The xai provider needs an API key. Set the XAI_API_KEY environment variable.");
     }
     return new XaiProvider({ ...opts.xai, env });
