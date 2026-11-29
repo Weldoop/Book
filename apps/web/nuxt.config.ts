@@ -1,6 +1,14 @@
+import { prefsBootScript } from "./shared/reading";
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-10-11",
-  css: ["~/assets/play.css"],
+  css: [
+    "~/assets/css/base.css",
+    "~/assets/css/shell.css",
+    "~/assets/css/home.css",
+    "~/assets/css/play.css",
+    "~/assets/css/pages.css",
+  ],
   runtimeConfig: {
     supabaseSecretKey: process.env.SUPABASE_SECRET_KEY ?? "",
     public: {
@@ -10,18 +18,22 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: "book",
+      title: "Book",
+      htmlAttrs: { lang: "en" },
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-        { name: "theme-color", content: "#f4efe6" },
+        { name: "description", content: "Text-based games where you shape the story." },
+        { name: "theme-color", content: "#13110f" },
+        { name: "mobile-web-app-capable", content: "yes" },
+        { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+        { name: "apple-mobile-web-app-title", content: "Book" },
       ],
-      script: [
-        {
-          innerHTML:
-            '(function(){try{var s=localStorage.getItem("book-text-size");if(s)document.documentElement.style.setProperty("--reading-size",s);var t=localStorage.getItem("book-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();',
-          tagPosition: "head",
-        },
+      link: [
+        { rel: "manifest", href: "/manifest.webmanifest" },
+        { rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       ],
+      script: [{ innerHTML: prefsBootScript(), tagPosition: "head" }],
     },
   },
   nitro: {
