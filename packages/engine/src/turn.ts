@@ -52,7 +52,7 @@ export const OVERDUE_PREFIX = "overdue:";
  * Threads whose deadline has passed unresolved. This is what lets a thread leave the prompt
  * and still bite: the garden is forgotten for a hundred turns, then the inspection finds it.
  */
-export function overdueThreads(state: State, config: Config): DueItem[] {
+export function overdueThreads(state: State, _config: Config): DueItem[] {
   return state.threads
     .filter((t) => t.status === "open" && t.scale !== "potential" && t.due !== undefined && diffMinutes(state.clock.now, t.due) >= 0)
     .map((t) => ({

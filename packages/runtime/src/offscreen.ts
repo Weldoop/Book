@@ -73,7 +73,7 @@ export async function runOffscreen(args: {
     ],
   });
 
-  let rawChanges: z.infer<typeof ResultSchema>["changes"] = [];
+  let rawChanges: z.infer<typeof ResultSchema>["changes"];
   try {
     rawChanges = ResultSchema.parse(extractJson(response.text)).changes;
   } catch {

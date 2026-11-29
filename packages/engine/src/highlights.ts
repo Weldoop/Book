@@ -98,7 +98,7 @@ function isKnown(phrase: string, known: Set<string>): boolean {
 function startsClause(narration: string, index: number): boolean {
   if (index === 0) return true;
   const before = narration.slice(Math.max(0, index - 4), index);
-  return /(?:^|[.!?\n:;]|[—–-]|['"“‘(\[*])\s*$/u.test(before) || /[.!?\n]\s+$/.test(before);
+  return /(?:^|[.!?\n:;]|[—–-]|['"“‘([*])\s*$/u.test(before) || /[.!?\n]\s+$/.test(before);
 }
 
 /**

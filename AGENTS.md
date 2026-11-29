@@ -31,9 +31,10 @@ A universal AI story engine. A game config picks composable modules. Code owns t
 
 ```bash
 pnpm install
+pnpm lint               # eslint across all .ts files
 pnpm typecheck          # tsc across all packages
 pnpm test               # vitest, mock provider only
-pnpm check              # both
+pnpm check              # all three
 pnpm book <command>     # harness CLI (play, replay, baseline, report)
 ```
 
@@ -46,6 +47,6 @@ pnpm book <command>     # harness CLI (play, replay, baseline, report)
 
 ## Definition of done
 
-- `pnpm typecheck` and `pnpm test` pass.
+- `pnpm lint`, `pnpm typecheck` and `pnpm test` pass.
 - New behaviour has tests, including failure paths.
 - If it affects tokens, latency, repair rate or recall, say which metric and attach harness output.

@@ -8,7 +8,7 @@ Start with `docs/OVERVIEW.md` for the idea and the current architecture. `docs/A
 
 ```bash
 pnpm install
-pnpm check                      # typecheck + all tests (mock provider only)
+pnpm check                      # lint + typecheck + all tests (mock provider only)
 
 # Interactive play on the mock model
 pnpm book play --config configs/uk-life/config.json --provider mock
