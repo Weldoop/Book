@@ -222,3 +222,4 @@ The tester app is `apps/web`: Nuxt, email sign-in, and a Supabase save per perso
 | Why a given rule exists | [`adr/`](./adr/), numbered in the order the decision was made |
 | How to work in the repo | [`../AGENTS.md`](../AGENTS.md) |
 | Commands | [`../README.md`](../README.md) |
+| What a save costs, and the gem prices | [`ECONOMICS.md`](./ECONOMICS.md) |
