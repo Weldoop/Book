@@ -212,6 +212,8 @@ A live Haiku replay of the 200-turn Uplands session (`fixtures/golden-sessions/u
 
 The tester app is `apps/web`: Nuxt, email sign-in, and a Supabase save per person (ADR 0028). The phone console is still there. Not in this repository yet: `need` / attention-miss handling as a second call, a measured delta-first streaming experiment, the hosted trial, and the creator wizard. The wizard, when it exists, is meant to emit this config — prose cards over the string-valued parts, countable parts staying structured — not to invent a new kind of stat.
 
+The book maker is a later plan ([ADR 0031](./adr/0031-book-maker.md)). On a save the player marks finished, they can pay, outside the play cap, for one still and the stored beat of each shipped turn. It is not part of a turn, and it is not built until a finished save is one someone would want bound.
+
 ---
 
 ## Where to go next

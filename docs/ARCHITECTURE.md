@@ -59,7 +59,7 @@ Evidence from a real 121-turn session on a plain chat setup (figures are estimat
 - Storage behind an interface; local file implementation first.
 
 ### Out of scope (designed for, not built)
-Hosted trial and billing, bring-your-own-key, publishing and discovery, stars, favourites, tips, creator payouts, the world wizard, multiplayer, voice, images, mobile PWA.
+Hosted trial and billing, bring-your-own-key, publishing and discovery, stars, favourites, tips, creator payouts, the world wizard, multiplayer, mobile PWA, and the book maker. Voice and stills are that book maker: a later paid binding of a finished save (ADR 0031), not part of a turn.
 
 ---
 
@@ -664,6 +664,7 @@ The 121 player messages from the real session (about 4k tokens) become `fixtures
 | Game wizard as prose cards | The wizard edits the string-valued parts of the config as an ordered list of titled cards; countable parts stay structured. Cards are reorderable only inside budget parts 1-2 (ADR 0005) |
 | Shared card library | Card identity reserved as `{ id, title, body, order, source_card_id? }`, so "save to my cards" and "browse cards" are a query rather than a migration |
 | Sharing a finished playthrough | Endings mark where a story closed; the delta log and beats already hold everything a shareable write-up needs |
+| Book maker | A player marks a save finished and pays, outside the play cap, for one still and the stored beat per shipped turn. Turn records and the delta log are the source. No module, no new script, no picture written back. Later, once a finished save is one someone would bind (ADR 0031) |
 | "Move to the next scene" button | `scene_ended` already marks the turns where an offer cannot interrupt, so the UI puts a button where the CLI prints a line (section 7.3) |
 | Player-facing retry and edit-last-input | The delta log replays to turn N-1, so an undo needs no inverse ops (deferred in ADR 0005) |
 | Play before signup | Usage meters against an opaque session id rather than a user id, so anonymous play needs no schema change |
@@ -1050,6 +1051,9 @@ engine, and its model-authored status line had already drifted within a single s
     it between turn 40 and turn 50. Recall at 11 of 16 and rollbacks at 1.9% of calls are explained
     misses. The section 1.2 bars stay. ADR 0025 and ADR 0026 stay in the build and are not a
     condition of the pass. See ADR 0027.
+### Decided, and left for later (5 Nov 2026)
+
+63. Book maker is a print shop on a save the player marks finished. One still and the stored beat per shipped turn, the committed narration on the page, a three-frame sample before the rest is paid, and a quote outside the $5 play cap. It is not a module, it writes nothing back into the save, and it is not built until a finished save is one someone would bind. See ADR 0031.
 
 ### Build status (11 Oct 2026)
 
@@ -1091,6 +1095,7 @@ done, plus the fixes from the live sessions and the ADR 0005 through 0029 change
 | `need` / attention-miss handling, delta-first experiment results | not yet implemented / not yet measured |
 | Nuxt play app and per-person Supabase saves (ADR 0028) | built; tester gate not yet run. The phone console is unchanged |
 | Hosted trial, wizard | later phases |
+| Book maker (ADR 0031) | not built; waits until a finished save is one someone would bind |
 
 First mock benchmark (125 turns, estimates only, mock replies are short so baseline growth is understated): engine input stays flat at about 2.4k tokens per turn from turn 25; baseline grows to about 7.7k by turn 125.
 
