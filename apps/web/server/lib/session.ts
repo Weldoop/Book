@@ -10,6 +10,7 @@ import {
   capMessage,
   cleanInput,
   debugFromRecord,
+  isTester,
   lastPlayerTurn,
   modelChoices,
   OPENING_INPUT,
@@ -105,9 +106,10 @@ export async function library(
   db: PlayDb,
   userId: string,
   env: Record<string, string | undefined> = process.env,
+  email: string | null = null,
 ): Promise<LibraryView> {
   const [games, saves, spentUsd] = await Promise.all([Promise.resolve(listGames()), db.list(userId), db.spent(userId)]);
-  return { games, saves, spentUsd, capUsd: PERSON_CAP_USD, models: modelChoices(env) };
+  return { games, saves, spentUsd, capUsd: PERSON_CAP_USD, models: modelChoices(env), tester: isTester(email, env) };
 }
 
 async function playOn(

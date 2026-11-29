@@ -67,7 +67,8 @@ export interface PlayView {
   /** Oldest turn in `lines`, when turns older than this page still exist. */
   before: string | null;
   lastInput: string | null;
-  debug: DebugView;
+  /** Null for an account that is not a tester. */
+  debug: DebugView | null;
   spentUsd: number;
   capUsd: number;
 }
@@ -119,6 +120,41 @@ export interface LibraryView {
   spentUsd: number;
   capUsd: number;
   models: ModelChoice[];
+  /** Testers see the debug panel. */
+  tester: boolean;
+}
+
+/** Server environment name for the tester list: emails separated by commas or spaces. */
+export const TESTER_EMAILS_ENV = "BOOK_TESTER_EMAILS";
+
+export function isTester(email: unknown, env: Record<string, string | undefined>): boolean {
+  if (typeof email !== "string") return false;
+  const cleaned = email.trim().toLowerCase();
+  if (!cleaned) return false;
+  const listed = (env[TESTER_EMAILS_ENV] ?? "").toLowerCase().split(/[\s,;]+/);
+  return listed.includes(cleaned);
+}
+
+/** The view a player who is not a tester receives: the same page, with no debug figures. */
+export function withoutDebug(view: PlayView): PlayView {
+  return { ...view, debug: null };
+}
+
+export interface Balance {
+  leftUsd: number;
+  /** Share of the cap already spent, from 0 to 1. */
+  usedFraction: number;
+  /** A tenth of the cap or less is left, and some is left. */
+  low: boolean;
+  out: boolean;
+}
+
+export function balanceOf(spentUsd: number, capUsd = PERSON_CAP_USD): Balance {
+  const cap = Math.max(capUsd, 0);
+  const leftUsd = roundUsd(Math.max(cap - Math.max(spentUsd, 0), 0));
+  const out = capMessage(spentUsd, capUsd) !== null;
+  const usedFraction = cap === 0 ? 1 : Math.min(Math.max(spentUsd / cap, 0), 1);
+  return { leftUsd, usedFraction, low: !out && leftUsd <= cap / 10, out };
 }
 
 /** Lines brought back when the reader scrolls above the page already shown. */

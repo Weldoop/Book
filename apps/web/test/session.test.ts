@@ -3,7 +3,7 @@ import { MockProvider } from "@book/llm";
 import type { LLMProvider, LLMRequest } from "@book/schema";
 import { MemoryPlayDb } from "../server/lib/memory-db.ts";
 import { library, openGame, readHistory, readSave, redoTurn, removeSave, takeTurn } from "../server/lib/session.ts";
-import { capMessage, cleanAccount, debugFromRecord, faultMessage, modelChoices, PAGE_MESSAGES, PERSON_CAP_USD, richText, storyModelById, tailWindow } from "../shared/play.ts";
+import { balanceOf, capMessage, cleanAccount, debugFromRecord, faultMessage, isTester, modelChoices, PAGE_MESSAGES, PERSON_CAP_USD, richText, storyModelById, tailWindow, TESTER_EMAILS_ENV, withoutDebug } from "../shared/play.ts";
 
 function scripted(): MockProvider {
   return new MockProvider({
@@ -168,6 +168,67 @@ describe("a played save", () => {
     const blank = await removeSave(db, "ada", "  ");
     expect(blank.ok).toBe(false);
     if (!blank.ok) expect(blank.status).toBe(400);
+  });
+});
+
+describe("testers", () => {
+  const env = { [TESTER_EMAILS_ENV]: "Ada@Example.com, bea@example.com;cy@example.com\n dee@example.com" };
+
+  it("knows a tester by the email on the server's list, whatever its case", () => {
+    expect(isTester("ada@example.com", env)).toBe(true);
+    expect(isTester(" BEA@example.com ", env)).toBe(true);
+    expect(isTester("cy@example.com", env)).toBe(true);
+    expect(isTester("dee@example.com", env)).toBe(true);
+  });
+
+  it("treats everyone else as a player, and everyone as a player when no list is set", () => {
+    expect(isTester("eve@example.com", env)).toBe(false);
+    expect(isTester("ada@example.co", env)).toBe(false);
+    expect(isTester("", env)).toBe(false);
+    expect(isTester(null, env)).toBe(false);
+    expect(isTester("ada@example.com", {})).toBe(false);
+    expect(isTester("", { [TESTER_EMAILS_ENV]: "" })).toBe(false);
+    expect(isTester("", { [TESTER_EMAILS_ENV]: " , " })).toBe(false);
+  });
+
+  it("tells the library who is a tester", async () => {
+    const db = new MemoryPlayDb();
+    expect((await library(db, "ada", env, "ada@example.com")).tester).toBe(true);
+    expect((await library(db, "eve", env, "eve@example.com")).tester).toBe(false);
+    expect((await library(db, "ada", env)).tester).toBe(false);
+  });
+
+  it("sends a player the page without the debug figures", async () => {
+    const db = new MemoryPlayDb();
+    const opened = await openGame(db, "ada", "uk-life", scripted());
+    if (!opened.ok) throw new Error(opened.error);
+    expect(opened.view.debug?.turn).not.toBeNull();
+    const plain = withoutDebug(opened.view);
+    expect(plain.debug).toBeNull();
+    expect(plain.lines).toEqual(opened.view.lines);
+    expect(JSON.stringify(plain)).not.toContain("inputTokens");
+    expect(opened.view.debug).not.toBeNull();
+  });
+});
+
+describe("play balance", () => {
+  it("says how much is left and when it is running low", () => {
+    expect(balanceOf(0)).toEqual({ leftUsd: 5, usedFraction: 0, low: false, out: false });
+    expect(balanceOf(1.25).leftUsd).toBe(3.75);
+    expect(balanceOf(1.25).usedFraction).toBe(0.25);
+    expect(balanceOf(4.49).low).toBe(false);
+    expect(balanceOf(4.5).low).toBe(true);
+    expect(balanceOf(4.99)).toMatchObject({ leftUsd: 0.01, low: true, out: false });
+  });
+
+  it("is out at the cap and past it, in step with the cap message", () => {
+    expect(balanceOf(5)).toEqual({ leftUsd: 0, usedFraction: 1, low: false, out: true });
+    expect(balanceOf(5.4)).toEqual({ leftUsd: 0, usedFraction: 1, low: false, out: true });
+    expect(balanceOf(5).out).toBe(capMessage(5) !== null);
+    expect(balanceOf(2, 2).out).toBe(true);
+    expect(balanceOf(-1).leftUsd).toBe(5);
+    expect(balanceOf(-1).usedFraction).toBe(0);
+    expect(balanceOf(0, 0)).toEqual({ leftUsd: 0, usedFraction: 1, low: false, out: true });
   });
 });
 
