@@ -709,7 +709,7 @@ Proposed tooling: TypeScript, pnpm workspaces, Vitest, Zod, ESLint and Prettier.
 |---|---|---|
 | 0. Contracts | Schemas, delta ops, module interface, budget table, ADRs, `AGENTS.md` | Human approval of contracts |
 | 1. Core build (parallel) | Engine and modules, context and memory, LLM adapter and mock, harness, UK config | All unit tests pass on the mock provider |
-| 2. Benchmark | Baseline vs engine on the golden session with a real model | Meets or explains misses against section 1.2 targets |
+| 2. Benchmark | Baseline vs engine on the golden session with a real model | Meets or explains misses against section 1.2 targets. Passed 11 Oct 2026 on the $3 golden session (ADR 0027) |
 | 3. Playable | Nuxt chat for testers (ADR 0028): email sign-in, a Supabase save per person, both books, debug panel, edit the last line | Testers continue unprompted; failure list captured. The app is built; the tester gate is still open |
 | 4. Universality | Pirate config with factions and travel modules | Second config runs without engine changes |
 | 5. Next decisions | Supabase, hosted trial, wizard, publishing | Chosen from measured data |
@@ -1043,10 +1043,18 @@ engine, and its model-authored status line had already drifted within a single s
     shows context size, repairs, rollbacks, and cost, and it does not show private notes. The phone console
     stays. See ADR 0028.
 
+### Decided from the three-dollar golden session (11 Oct 2026)
+
+64. Phase 2 passes on the Sonnet 4.6 replay of `uk-life-01` (125 turns, baseline to turn 64, $2.94).
+    Single-call input stayed under 6,000 and flat from turn 20, and the baseline's history grew past
+    it between turn 40 and turn 50. Recall at 11 of 16 and rollbacks at 1.9% of calls are explained
+    misses. The section 1.2 bars stay. ADR 0025 and ADR 0026 stay in the build and are not a
+    condition of the pass. See ADR 0027.
+
 ### Build status (11 Oct 2026)
 
-Phase 0 (contracts) and Phase 1 (core build) are implemented, plus the fixes from the live sessions
-and the ADR 0005 through 0029 changes; 520 tests pass.
+Phase 0 (contracts), Phase 1 (core build), and Phase 2 (the golden-session benchmark, ADR 0027) are
+done, plus the fixes from the live sessions and the ADR 0005 through 0029 changes; 520 tests pass.
 
 | Area | State |
 |---|---|
@@ -1078,7 +1086,7 @@ and the ADR 0005 through 0029 changes; 520 tests pass.
 | Phase 2 bars at 6,000 input tokens and a 1% rollback (ADR 0024) | done; the pass line moved, the trim caps did not |
 | Reply memory, quote charges, meetup buys, honest probes (ADR 0025) | done; mock-tested |
 | Player ledger and whole-word probes (ADR 0026) | done; mock-tested |
-| Real-model benchmark (Phase 2) | three short live sessions played; full golden-session benchmark not yet run |
+| Real-model benchmark (Phase 2) | passed (ADR 0027). Golden session on Sonnet 4.6, 11 Oct 2026, commit `9bdba80`, $2.94 of a $3 cap: engine finished 125 turns flat under 6,000, baseline stopped at turn 64. Recall 11 of 16 and rollbacks 1.9% of calls stand as explained misses. See `docs/benchmarks/phase2-uk-life-01.md` |
 | 200-turn replays on Haiku 4.5 (7 Oct 2026, before ADR 0025 and ADR 0026) | recorded in `fixtures/golden-sessions/*-200.haiku.json`. Uplands $1.53, a single call flat at about 5.2k billed input; pirate $1.62, turn 200 at 5,544 billed. Early-fact recall at turn 200 below 90% on both. Live full-history baseline not run at 200 turns |
 | `need` / attention-miss handling, delta-first experiment results | not yet implemented / not yet measured |
 | Nuxt play app and per-person Supabase saves (ADR 0028) | built; tester gate not yet run. The phone console is unchanged |

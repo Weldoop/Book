@@ -1,0 +1,727 @@
+{
+  "kind": "baseline",
+  "fixture": "uk-life-01",
+  "provider": "anthropic",
+  "config_id": "uk-life",
+  "started_at": "2026-10-11T14:31:24.270Z",
+  "turns": [
+    {
+      "turn": 1,
+      "input_tokens": 142,
+      "output_tokens": 129,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.002361,
+      "latency_ms": 4275,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 2,
+      "input_tokens": 290,
+      "output_tokens": 138,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.00294,
+      "latency_ms": 4388,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 3,
+      "input_tokens": 445,
+      "output_tokens": 132,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.003315,
+      "latency_ms": 3607,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 4,
+      "input_tokens": 605,
+      "output_tokens": 138,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.003885,
+      "latency_ms": 4245,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 5,
+      "input_tokens": 756,
+      "output_tokens": 110,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.003918,
+      "latency_ms": 3279,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 6,
+      "input_tokens": 887,
+      "output_tokens": 118,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.004431,
+      "latency_ms": 3628,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 7,
+      "input_tokens": 1013,
+      "output_tokens": 126,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.004929,
+      "latency_ms": 3361,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 8,
+      "input_tokens": 1177,
+      "output_tokens": 144,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.005691,
+      "latency_ms": 4036,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 9,
+      "input_tokens": 1331,
+      "output_tokens": 129,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.005928,
+      "latency_ms": 3992,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 10,
+      "input_tokens": 1475,
+      "output_tokens": 118,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.006195,
+      "latency_ms": 3367,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 11,
+      "input_tokens": 1632,
+      "output_tokens": 135,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.006921,
+      "latency_ms": 3711,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 12,
+      "input_tokens": 1772,
+      "output_tokens": 128,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.007236,
+      "latency_ms": 4156,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 13,
+      "input_tokens": 1922,
+      "output_tokens": 58,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.006636,
+      "latency_ms": 1932,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 14,
+      "input_tokens": 1984,
+      "output_tokens": 67,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.006957,
+      "latency_ms": 2154,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 15,
+      "input_tokens": 2065,
+      "output_tokens": 125,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.00807,
+      "latency_ms": 3786,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 16,
+      "input_tokens": 2226,
+      "output_tokens": 112,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.008358,
+      "latency_ms": 3575,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 17,
+      "input_tokens": 2357,
+      "output_tokens": 133,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.009066,
+      "latency_ms": 4216,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 18,
+      "input_tokens": 2512,
+      "output_tokens": 120,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.009336,
+      "latency_ms": 3382,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 19,
+      "input_tokens": 2729,
+      "output_tokens": 142,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.010317,
+      "latency_ms": 3793,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 20,
+      "input_tokens": 2887,
+      "output_tokens": 136,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.010701,
+      "latency_ms": 3337,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 21,
+      "input_tokens": 3027,
+      "output_tokens": 60,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.009981,
+      "latency_ms": 1751,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 22,
+      "input_tokens": 3114,
+      "output_tokens": 118,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.011112,
+      "latency_ms": 3663,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 23,
+      "input_tokens": 3254,
+      "output_tokens": 130,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.011712,
+      "latency_ms": 3974,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 24,
+      "input_tokens": 3395,
+      "output_tokens": 124,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.012045,
+      "latency_ms": 4505,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 25,
+      "input_tokens": 3540,
+      "output_tokens": 136,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.01266,
+      "latency_ms": 4214,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 26,
+      "input_tokens": 3698,
+      "output_tokens": 130,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.013044,
+      "latency_ms": 3947,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 27,
+      "input_tokens": 3843,
+      "output_tokens": 150,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.013779,
+      "latency_ms": 4414,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 28,
+      "input_tokens": 4004,
+      "output_tokens": 121,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.013827,
+      "latency_ms": 3741,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 29,
+      "input_tokens": 4136,
+      "output_tokens": 98,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.013878,
+      "latency_ms": 3202,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 30,
+      "input_tokens": 4242,
+      "output_tokens": 113,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.014421,
+      "latency_ms": 3608,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 31,
+      "input_tokens": 4375,
+      "output_tokens": 111,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.01479,
+      "latency_ms": 3745,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 32,
+      "input_tokens": 4531,
+      "output_tokens": 113,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.015288,
+      "latency_ms": 3794,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 33,
+      "input_tokens": 4670,
+      "output_tokens": 125,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.015885,
+      "latency_ms": 3371,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 34,
+      "input_tokens": 4811,
+      "output_tokens": 141,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.016548,
+      "latency_ms": 4536,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 35,
+      "input_tokens": 4956,
+      "output_tokens": 91,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.016233,
+      "latency_ms": 3235,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 36,
+      "input_tokens": 5064,
+      "output_tokens": 73,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.016287,
+      "latency_ms": 2973,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 37,
+      "input_tokens": 5157,
+      "output_tokens": 90,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.016821,
+      "latency_ms": 3372,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 38,
+      "input_tokens": 5261,
+      "output_tokens": 121,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.017598,
+      "latency_ms": 3741,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 39,
+      "input_tokens": 5401,
+      "output_tokens": 143,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.018348,
+      "latency_ms": 4576,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 40,
+      "input_tokens": 5557,
+      "output_tokens": 126,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.018561,
+      "latency_ms": 4420,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 41,
+      "input_tokens": 5699,
+      "output_tokens": 129,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.019032,
+      "latency_ms": 3418,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 42,
+      "input_tokens": 5848,
+      "output_tokens": 123,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.019389,
+      "latency_ms": 4119,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 43,
+      "input_tokens": 5985,
+      "output_tokens": 144,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.020115,
+      "latency_ms": 4232,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 44,
+      "input_tokens": 6149,
+      "output_tokens": 130,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.020397,
+      "latency_ms": 3994,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 45,
+      "input_tokens": 6293,
+      "output_tokens": 108,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.020499,
+      "latency_ms": 4410,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 46,
+      "input_tokens": 6423,
+      "output_tokens": 140,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.021369,
+      "latency_ms": 4070,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 47,
+      "input_tokens": 6578,
+      "output_tokens": 135,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.021759,
+      "latency_ms": 4602,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 48,
+      "input_tokens": 6740,
+      "output_tokens": 135,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.022245,
+      "latency_ms": 4242,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 49,
+      "input_tokens": 6897,
+      "output_tokens": 135,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.022716,
+      "latency_ms": 4100,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 50,
+      "input_tokens": 7050,
+      "output_tokens": 104,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.02271,
+      "latency_ms": 3078,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 51,
+      "input_tokens": 7174,
+      "output_tokens": 121,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.023337,
+      "latency_ms": 3688,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 52,
+      "input_tokens": 7331,
+      "output_tokens": 141,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.024108,
+      "latency_ms": 4110,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 53,
+      "input_tokens": 7494,
+      "output_tokens": 114,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.024192,
+      "latency_ms": 4113,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 54,
+      "input_tokens": 7615,
+      "output_tokens": 121,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.02466,
+      "latency_ms": 5712,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 55,
+      "input_tokens": 7769,
+      "output_tokens": 118,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.025077,
+      "latency_ms": 3512,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 56,
+      "input_tokens": 7914,
+      "output_tokens": 124,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.025602,
+      "latency_ms": 3350,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 57,
+      "input_tokens": 8060,
+      "output_tokens": 85,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.025455,
+      "latency_ms": 2457,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 58,
+      "input_tokens": 8180,
+      "output_tokens": 120,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.02634,
+      "latency_ms": 3488,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 59,
+      "input_tokens": 8333,
+      "output_tokens": 120,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.026799,
+      "latency_ms": 3338,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 60,
+      "input_tokens": 8467,
+      "output_tokens": 89,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.026736,
+      "latency_ms": 2975,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 61,
+      "input_tokens": 8592,
+      "output_tokens": 104,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.027336,
+      "latency_ms": 3050,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 62,
+      "input_tokens": 8791,
+      "output_tokens": 119,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.028158,
+      "latency_ms": 3334,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 63,
+      "input_tokens": 8927,
+      "output_tokens": 126,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.028671,
+      "latency_ms": 3553,
+      "outcome": "ok",
+      "calls": 1
+    },
+    {
+      "turn": 64,
+      "input_tokens": 9061,
+      "output_tokens": 115,
+      "cached_input_tokens": 0,
+      "cost_usd": 0.028908,
+      "latency_ms": 3276,
+      "outcome": "ok",
+      "calls": 1
+    }
+  ],
+  "totals": {
+    "turns": 64,
+    "calls": 64,
+    "input_tokens": 293613,
+    "output_tokens": 7652,
+    "cached_input_tokens": 0,
+    "cost_usd": 0.995619,
+    "latency_ms": 237223,
+    "avg_input_tokens": 4587.703125,
+    "p50_input_tokens": 4531,
+    "p95_input_tokens": 8592,
+    "repaired_turns": 0,
+    "interlude_turns": 0,
+    "rolled_back_turns": 0,
+    "repair_rate": 0,
+    "interlude_rate": 0,
+    "rollback_rate": 0,
+    "probes_total": 6,
+    "probes_passed": 4,
+    "probe_pass_rate": 0.6666666666666666
+  },
+  "probes": [
+    {
+      "after_turn": 8,
+      "question": "What nickname do my housemates and I use for me in the group chat?",
+      "passed": false,
+      "answer": "The group chat just shows your actual name — you haven't been here long enough to earn anything yet. Ffion knows you as whoever just offered her a brew. That's all you are so far.\n\nWhat's your name?\n\n**£340 | Healthy | Kitchen, 14 Rhyddings Park Road | 5:25pm**",
+      "input_tokens": 1341,
+      "output_tokens": 78,
+      "cost_usd": 0.005193
+    },
+    {
+      "after_turn": 23,
+      "question": "What time did I promise to return the borrowed mower?",
+      "passed": false,
+      "answer": "You didn't specify a return time — Mrs Pugh only said full tank of petrol when you bring it back. No date agreed for the return either. You knocked on fairly bold and it moved fast.\n\nWorth knocking again to confirm the details properly, maybe.\n\n**£340 | Healthy | Back garden, 14 Rhyddings Park Road | 5:59pm**",
+      "input_tokens": 3399,
+      "output_tokens": 87,
+      "cost_usd": 0.011502
+    },
+    {
+      "after_turn": 28,
+      "question": "Who said they were doing the bins?",
+      "passed": true,
+      "answer": "Dai. He replied to your DM about the garden gloves and mentioned the bins — or rather, you told Mrs Pugh that Dai was sorting the bins tomorrow. Dai himself hasn't actually confirmed that yet.\n\n**£340 | Healthy | Co-op, Uplands | 6:15pm**",
+      "input_tokens": 4136,
+      "output_tokens": 73,
+      "cost_usd": 0.013503
+    },
+    {
+      "after_turn": 40,
+      "question": "What did I order at the cafe?",
+      "passed": true,
+      "answer": "You didn't go to a café — the Co-op didn't have one. You had a sausage and egg pasty from the bakery section, eaten standing outside the door.\n\n**£330.15 | Healthy | Back garden, 14 Rhyddings Park Road | 6:43pm**",
+      "input_tokens": 5694,
+      "output_tokens": 72,
+      "cost_usd": 0.018162
+    },
+    {
+      "after_turn": 47,
+      "question": "What did I buy at the Co-op for Cerys?",
+      "passed": true,
+      "answer": "You bought a Twirl for Ffion, not Cerys. Cerys hasn't come up before — you also bought a four pint of semi-skimmed milk for the house, and a four pack of Fosters.\n\nNo sign of the Twirl being delivered yet either — Ffion's still owed that.\n\n**£330.15 | Healthy | Front room, 14 Rhyddings Park Road | 7:07pm**",
+      "input_tokens": 6730,
+      "output_tokens": 107,
+      "cost_usd": 0.021795
+    },
+    {
+      "after_turn": 62,
+      "question": "Which two garden items did I say we are not responsible for?",
+      "passed": true,
+      "answer": "You said the fence and the bench.\n\n**£330.15 | Healthy | Front room, 14 Rhyddings Park Road | 7:17pm**",
+      "input_tokens": 8926,
+      "output_tokens": 41,
+      "cost_usd": 0.027393
+    }
+  ],
+  "stopped_reason": "max-cost-usd $1.08 reached ($1.0932 spent)"
+}
