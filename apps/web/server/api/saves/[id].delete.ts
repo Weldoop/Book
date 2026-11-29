@@ -1,9 +1,9 @@
 import { removeSave } from "../../lib/session.ts";
 
 export default defineEventHandler(async (event) => {
-  const userId = await requireUserId(event);
+  const caller = await requireUser(event);
   const id = getRouterParam(event, "id") ?? "";
-  const outcome = await removeSave(playDatabase(event), userId, id);
+  const outcome = await removeSave(playDatabase(event), caller.id, id);
   if (!outcome.ok) {
     throw createError({
       statusCode: outcome.status,

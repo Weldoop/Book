@@ -3,7 +3,7 @@ import { createProvider } from "@book/llm";
 import type { LLMProvider } from "@book/schema";
 import type { H3Event } from "h3";
 import { SupabasePlayDb } from "../lib/supabase-db.ts";
-import { storyModelById } from "../../shared/play.ts";
+import { isTester, storyModelById, withoutDebug } from "../../shared/play.ts";
 import type { PlayView } from "../../shared/play.ts";
 import type { PlayOutcome } from "../lib/session.ts";
 
@@ -28,7 +28,13 @@ export function playDatabase(event: H3Event): SupabasePlayDb {
   return new SupabasePlayDb(client);
 }
 
-export async function requireUserId(event: H3Event): Promise<string> {
+export interface Caller {
+  id: string;
+  email: string | null;
+  tester: boolean;
+}
+
+export async function requireUser(event: H3Event): Promise<Caller> {
   const { url, publishable } = configured(event);
   const header = getHeader(event, "authorization") ?? "";
   const token = /^Bearer\s+(\S+)/i.exec(header)?.[1];
@@ -40,7 +46,8 @@ export async function requireUserId(event: H3Event): Promise<string> {
   if (error || !data.user) {
     throw createError({ statusCode: 401, statusMessage: "Sign in", data: { error: "Sign in again." } });
   }
-  return data.user.id;
+  const email = data.user.email ?? null;
+  return { id: data.user.id, email, tester: isTester(email, process.env) };
 }
 
 export function storyModel(requested?: unknown): LLMProvider {
@@ -66,7 +73,8 @@ export function storyModel(requested?: unknown): LLMProvider {
   return createProvider("anthropic", env);
 }
 
-export function sendPlay(outcome: PlayOutcome): PlayView {
+/** Debug figures leave the server only for a tester. */
+export function sendPlay(outcome: PlayOutcome, caller: Caller): PlayView {
   if (!outcome.ok) {
     throw createError({
       statusCode: outcome.status,
@@ -74,5 +82,5 @@ export function sendPlay(outcome: PlayOutcome): PlayView {
       data: { error: outcome.error },
     });
   }
-  return outcome.view;
+  return caller.tester ? outcome.view : withoutDebug(outcome.view);
 }

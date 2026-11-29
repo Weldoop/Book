@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { EmailOtpType, SupabaseClient } from "@supabase/supabase-js";
 
+definePageMeta({ layout: false });
+
 const route = useRoute();
 const { $supabase } = useNuxtApp();
 const message = ref("Signing you in…");
@@ -38,7 +40,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <main class="gate">
-    <p>{{ message }}</p>
+  <main class="gate standalone">
+    <p role="status">{{ message }}</p>
   </main>
 </template>
