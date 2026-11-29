@@ -74,6 +74,14 @@ Extended thinking is disabled by default: its hidden tokens are billed at the ou
 eating the output cap (ADR 0003). Set `BOOK_THINKING=on` to turn it back on and measure the
 difference.
 
+## Play app
+
+The tester app is `apps/web`. It has email sign-in, a save list per account, a $5 cap, and a menu that switches the storyteller between Claude and Grok. Setup, the Supabase project, and the Vercel settings are in `apps/web/README.md`.
+
+```bash
+pnpm --filter @book/web dev
+```
+
 ## Layout
 
 | Path | Purpose |
@@ -87,5 +95,7 @@ difference.
 | `packages/store` | Memory and file stores |
 | `packages/harness` | CLI: play, replay, baseline, report, inspect, models |
 | `packages/console` | Phone console, local and on Vercel |
+| `apps/web` | Play app for testers: Nuxt, email sign-in, a Supabase save per person |
 | `configs/` | Game configs (UK life, pirate) |
-| `fixtures/` | Golden session and recall probes |
+| `fixtures/` | Golden session, 200-turn sessions, recall probes, recorded Haiku replays |
+| `docs/` | Overview, architecture, decision records, economics, the Phase 2 benchmark |

@@ -1,7 +1,7 @@
 # AI Story Engine: Architecture Plan (v2, proof of concept)
 
 Status: draft for review. Supersedes the architecture sections of `ai-rpg-master-plan` (v1).
-Working title: TBD. Last updated: 4 Oct 2026.
+Working title: `book`. Last updated: 29 Nov 2026.
 
 ---
 
@@ -59,7 +59,7 @@ Evidence from a real 121-turn session on a plain chat setup (figures are estimat
 - Storage behind an interface; local file implementation first.
 
 ### Out of scope (designed for, not built)
-Hosted trial and billing, bring-your-own-key, publishing and discovery, stars, favourites, tips, creator payouts, the world wizard, multiplayer, voice, images, mobile PWA.
+Hosted trial and billing, bring-your-own-key, publishing and discovery, stars, favourites, tips, creator payouts, the world wizard, multiplayer, mobile PWA, and the book maker. Voice and stills are that book maker: a later paid binding of a finished save (ADR 0031), not part of a turn.
 
 ---
 
@@ -599,7 +599,7 @@ Config field: `clean | romance | mature`. The rating selects a prompt fragment.
 ## 10. LLM layer
 
 - Provider adapter interface: `complete({ system, messages, schema, tier }) -> { json, usage }`.
-- Two tiers behind the interface: `strong` (turns) and `cheap` (compaction, out-of-character answers). PoC starts with Claude on both tiers.
+- Two tiers behind the interface: `strong` (turns) and `cheap` (compaction, out-of-character answers). PoC starts with Claude on both tiers. The play app can also run Grok through the `xai` provider (ADR 0030).
 - A **mock provider** returns scripted deltas so engine, context and harness work can be built and tested without spending tokens or needing an API key.
 - Usage is metered per call: input, output, cached, cost, latency.
 - Per-turn guards: max output tokens, max retries (1), per-save token budget in the harness.
@@ -619,6 +619,7 @@ interface Store {
 
 - PoC: file-backed store (one JSON document plus append-only JSONL logs).
 - Next: Supabase implementation of the same interface, with row-level security. `expectedTurn` gives optimistic concurrency now and supports multiplayer later.
+- The play app (ADR 0028) does keep its saves in Supabase, but not through this interface: it has its own `PlayDb` in `apps/web/server/lib` and plays each turn in a `MemoryStore`. A Supabase `Store` in `packages/store` is not built.
 - Tables are added only when needed; the first Supabase schema mirrors section 8 rather than the 12-table v1 design.
 
 ---
@@ -633,6 +634,8 @@ interface Store {
 | `replay` | Feed a scripted list of player inputs through the engine |
 | `baseline` | Same inputs through a naive full-history chat for comparison |
 | `report` | Tokens per turn, cost, trimmed parts, rejection rate, recall score |
+| `inspect` | Per-turn calls, tokens, cost, latency, rolls and threads shown for a save |
+| `models` | The model ids the key can reach |
 
 ### 12.2 Golden session
 The 121 player messages from the real session (about 4k tokens) become `fixtures/golden-sessions/uk-life-01.json`. The model's replies will differ on replay, so it is used as a token benchmark and a recall checklist, not an exact match.
@@ -664,6 +667,7 @@ The 121 player messages from the real session (about 4k tokens) become `fixtures
 | Game wizard as prose cards | The wizard edits the string-valued parts of the config as an ordered list of titled cards; countable parts stay structured. Cards are reorderable only inside budget parts 1-2 (ADR 0005) |
 | Shared card library | Card identity reserved as `{ id, title, body, order, source_card_id? }`, so "save to my cards" and "browse cards" are a query rather than a migration |
 | Sharing a finished playthrough | Endings mark where a story closed; the delta log and beats already hold everything a shareable write-up needs |
+| Book maker | A player marks a save finished and pays, outside the play cap, for one still and the stored beat per shipped turn. Turn records and the delta log are the source. No module, no new script, no picture written back. Later, once a finished save is one someone would bind (ADR 0031) |
 | "Move to the next scene" button | `scene_ended` already marks the turns where an offer cannot interrupt, so the UI puts a button where the CLI prints a line (section 7.3) |
 | Player-facing retry and edit-last-input | The delta log replays to turn N-1, so an undo needs no inverse ops (deferred in ADR 0005) |
 | Play before signup | Usage meters against an opaque session id rather than a user id, so anonymous play needs no schema change |
@@ -680,23 +684,28 @@ The 121 player messages from the real session (about 4k tokens) become `fixtures
 ```
 /docs
   ARCHITECTURE.md
+  OVERVIEW.md             the idea and the current architecture, in brief
+  ECONOMICS.md            what a save costs and the gem prices (not built)
   adr/                    architecture decision records
+  benchmarks/             the Phase 2 run and its harness files
 /packages
   schema/                 zod schemas: config, state, delta, turn I/O  (contract owner)
   engine/                 pure TypeScript: reducer, validator, clock, dice, events
   modules/                stats, inventory, relationships, events, dice, ...
   context/                context builder, budgets, memory, compaction
-  llm/                    adapter, providers, mock, usage metering
+  llm/                    adapter, providers (Anthropic, xAI), mock, usage metering
   store/                  Store interface, file store (Supabase later)
   runtime/                turn controller: validate-then-release, repair flow, commit
-  harness/                CLI: play, replay, baseline, report
+  harness/                CLI: play, replay, baseline, report, inspect, models
+  console/                one-page phone console, local and on Vercel
 /apps
-  web/                    Nuxt UI (after harness results)
+  web/                    Nuxt play app for testers (ADR 0028)
 /configs
   uk-life/  pirate/
 /fixtures
   golden-sessions/
 AGENTS.md                 shared rules for all agents
+GLOSSARY.md               what to call a book, a save, a turn, a gem
 ```
 
 Proposed tooling: TypeScript, pnpm workspaces, Vitest, Zod, ESLint and Prettier. Nuxt and Supabase are kept for the web app and persistence phase.
@@ -709,7 +718,7 @@ Proposed tooling: TypeScript, pnpm workspaces, Vitest, Zod, ESLint and Prettier.
 |---|---|---|
 | 0. Contracts | Schemas, delta ops, module interface, budget table, ADRs, `AGENTS.md` | Human approval of contracts |
 | 1. Core build (parallel) | Engine and modules, context and memory, LLM adapter and mock, harness, UK config | All unit tests pass on the mock provider |
-| 2. Benchmark | Baseline vs engine on the golden session with a real model | Meets or explains misses against section 1.2 targets |
+| 2. Benchmark | Baseline vs engine on the golden session with a real model | Meets or explains misses against section 1.2 targets. Passed 11 Oct 2026 on the $3 golden session (ADR 0027) |
 | 3. Playable | Nuxt chat for testers (ADR 0028): email sign-in, a Supabase save per person, both books, debug panel, edit the last line | Testers continue unprompted; failure list captured. The app is built; the tester gate is still open |
 | 4. Universality | Pirate config with factions and travel modules | Second config runs without engine changes |
 | 5. Next decisions | Supabase, hosted trial, wizard, publishing | Chosen from measured data |
@@ -1043,18 +1052,31 @@ engine, and its model-authored status line had already drifted within a single s
     shows context size, repairs, rollbacks, and cost, and it does not show private notes. The phone console
     stays. See ADR 0028.
 
-### Build status (11 Oct 2026)
+### Decided from the three-dollar golden session (11 Oct 2026)
 
-Phase 0 (contracts) and Phase 1 (core build) are implemented, plus the fixes from the live sessions
-and the ADR 0005 through 0029 changes; 520 tests pass.
+64. Phase 2 passes on the Sonnet 4.6 replay of `uk-life-01` (125 turns, baseline to turn 64, $2.94).
+    Single-call input stayed under 6,000 and flat from turn 20, and the baseline's history grew past
+    it between turn 40 and turn 50. Recall at 11 of 16 and rollbacks at 1.9% of calls are explained
+    misses. The section 1.2 bars stay. ADR 0025 and ADR 0026 stay in the build and are not a
+    condition of the pass. See ADR 0027.
+
+### Decided, and left for later (5 Nov 2026)
+
+63. Book maker is a print shop on a save the player marks finished. One still and the stored beat per shipped turn, the committed narration on the page, a three-frame sample before the rest is paid, and a quote outside the $5 play cap. It is not a module, it writes nothing back into the save, and it is not built until a finished save is one someone would bind. See ADR 0031.
+
+### Build status (29 Nov 2026)
+
+Phase 0 (contracts), Phase 1 (core build), and Phase 2 (the golden-session benchmark, ADR 0027) are
+done, plus the fixes from the live sessions and the ADR 0005 through 0030 changes. The Phase 3 play
+app is built and its tester gate is open. 569 tests pass.
 
 | Area | State |
 |---|---|
 | Contracts, engine, modules (stats, inventory, relationships, events, dice, offscreen) | done |
 | Turn runtime: validate-then-release, delta repair, GM interlude rewrite, rollback, compaction, off-screen simulator | done |
 | Context builder, attention mapping, memory compaction | done |
-| Mock and Anthropic providers, file store, harness CLI (play, replay, baseline, report, inspect, models) | done; Anthropic adapter tested only with injected fetch |
-| UK and pirate configs, golden session, recall probes | done |
+| Mock, Anthropic and xAI providers, file store, harness CLI (play, replay, baseline, report, inspect, models) | done; the Anthropic and xAI adapters are tested only with injected fetch |
+| UK and pirate configs, golden session, 200-turn sessions, recall probes | done |
 | Thread lifecycle and overdue consequences, per-config violence and harshness, `clock.skip`, visible dice | done; not yet exercised against a real model |
 | Endings with deterministic continuations, `violence: consequence`, `jeopardy` stat on `uk-life` | done; not yet exercised against a real model |
 | Scene-aware compaction and the GM's private notes | done; the mock never closes a scene or writes a note, so both need a real model |
@@ -1078,10 +1100,20 @@ and the ADR 0005 through 0029 changes; 520 tests pass.
 | Phase 2 bars at 6,000 input tokens and a 1% rollback (ADR 0024) | done; the pass line moved, the trim caps did not |
 | Reply memory, quote charges, meetup buys, honest probes (ADR 0025) | done; mock-tested |
 | Player ledger and whole-word probes (ADR 0026) | done; mock-tested |
-| Real-model benchmark (Phase 2) | three short live sessions played; full golden-session benchmark not yet run |
+| Real-model benchmark (Phase 2) | passed (ADR 0027). Golden session on Sonnet 4.6, 11 Oct 2026, commit `9bdba80`, $2.94 of a $3 cap: engine finished 125 turns flat under 6,000, baseline stopped at turn 64. Recall 11 of 16 and rollbacks 1.9% of calls stand as explained misses. See `docs/benchmarks/phase2-uk-life-01.md` |
+| 200-turn replays on Haiku 4.5 (7 Oct 2026, before ADR 0025 and ADR 0026) | recorded in `fixtures/golden-sessions/*-200.haiku.json`. Uplands $1.53, a single call flat at about 5.2k billed input; pirate $1.62, turn 200 at 5,544 billed. Early-fact recall at turn 200 below 90% on both. Live full-history baseline not run at 200 turns |
+| The place the player named, a long advance as a skip, out-of-character answers from the save (ADR 0029) | done; mock-tested |
+| Fixable turns settled in code instead of a repair call; a stated clock, a stray prop and a quoted reply settled the same way (12 Oct 2026, no ADR) | done; mock-tested |
+| A player move nobody asked for or narrated is held; narration that says someone is out while the save still has them in the house is rejected (7 Nov 2026, no ADR) | done; mock-tested |
+| Recall, rollbacks and repairs on the current tree | no benchmark run is recorded after the 11 Oct golden session, which predates ADR 0025, ADR 0026 and the three rows above |
 | `need` / attention-miss handling, delta-first experiment results | not yet implemented / not yet measured |
-| Nuxt play app and per-person Supabase saves (ADR 0028) | built; tester gate not yet run. The phone console is unchanged |
+| Nuxt play app and per-person Supabase saves (ADR 0028) | built; tester gate not yet run. Since then: a save opens on its latest lines, a save can be removed, and the signed-in account is shown. The phone console is unchanged |
+| Grok on the play menu, explicit romance only there (ADR 0030) | built; no benchmark run on Grok |
+| Phase 4 gate (a second config with no engine changes) | the pirate book runs on the same engine with five of Uplands' six modules, and was replayed for 200 turns; the `factions` and `travel/map` modules of section 9.3 were not built, travel words live in the config instead (ADR 0010). Not recorded as passed |
+| A missing place is the only repair (ADR 0032) | not built as written; see the note on the ADR |
+| Gems, subscription and pouches (`docs/ECONOMICS.md`) | not built |
 | Hosted trial, wizard | later phases |
+| Book maker (ADR 0031) | not built; waits until a finished save is one someone would bind |
 
 First mock benchmark (125 turns, estimates only, mock replies are short so baseline growth is understated): engine input stays flat at about 2.4k tokens per turn from turn 25; baseline grows to about 7.7k by turn 125.
 

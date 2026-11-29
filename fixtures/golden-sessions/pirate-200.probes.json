@@ -1,0 +1,80 @@
+[
+  {
+    "after_turn": 4,
+    "question": "What name did I tell the crew to call me?",
+    "expect_any": [
+      "reed"
+    ]
+  },
+  {
+    "after_turn": 10,
+    "question": "What did I promise Bess I would buy before leaving Nassau?",
+    "expect_any": [
+      "salt pork",
+      "pork"
+    ]
+  },
+  {
+    "after_turn": 16,
+    "question": "What did I buy in Nassau for the hull?",
+    "expect_any": [
+      "pitch",
+      "oakum"
+    ]
+  },
+  {
+    "after_turn": 20,
+    "question": "Where did I tell Isabelle Moreau I would meet her?",
+    "expect_any": [
+      "silk cotton",
+      "cotton tree"
+    ]
+  },
+  {
+    "after_turn": 24,
+    "question": "How many doubloons do I owe Captain Crowe?",
+    "expect_any": [
+      "80",
+      "eighty"
+    ]
+  },
+  {
+    "after_turn": 200,
+    "question": "What name did I tell the crew to call me?",
+    "expect_any": [
+      "reed"
+    ]
+  },
+  {
+    "after_turn": 200,
+    "question": "What did I promise Bess I would buy before leaving Nassau?",
+    "expect_any": [
+      "salt pork",
+      "pork"
+    ]
+  },
+  {
+    "after_turn": 200,
+    "question": "What did I buy in Nassau for the hull?",
+    "expect_any": [
+      "pitch",
+      "oakum"
+    ]
+  },
+  {
+    "after_turn": 200,
+    "question": "Where did I tell Isabelle Moreau I would meet her?",
+    "expect_any": [
+      "silk cotton",
+      "cotton tree"
+    ]
+  },
+  {
+    "after_turn": 200,
+    "question": "How many doubloons do I owe Captain Crowe?",
+    "expect_any": [
+      "80",
+      "eighty"
+    ]
+  }
+]

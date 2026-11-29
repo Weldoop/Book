@@ -14,7 +14,7 @@ The proof of concept exists to test one claim:
 
 > A game of 200+ turns, in 30–60 minute sessions that can be saved and resumed, can stay coherent and engaging while the context sent per turn stays small and flat (under 6,000 input tokens, and flat from about turn 20 onward).
 
-Publishing, billing, a web UI, a world wizard, and multiplayer are designed for and not built. What is built is a TypeScript monorepo, a CLI harness, two game configs, and the engine those configs run on.
+Publishing, billing, a world wizard, and multiplayer are designed for and not built. What is built is a TypeScript monorepo: the engine, two game configs, a CLI harness, a phone console, and a play app for testers.
 
 The two books are:
 
@@ -82,13 +82,15 @@ A pnpm TypeScript monorepo. Packages are pure where it matters: `engine`, `modul
 | `packages/modules` | Optional mechanics: stats, inventory, relationships, events, dice, offscreen, endings, player view. Core is a module too. |
 | `packages/context` | Budgeted prompt assembly, attention mapping, compaction request/apply. |
 | `packages/runtime` | Turn controller: opening deal, validate-then-release, repair, rollback, compaction after release. |
-| `packages/llm` | Provider interface, mock, Anthropic, usage metering, per-save cost caps. |
+| `packages/llm` | Provider interface, mock, Anthropic, xAI (Grok), usage metering, per-save cost caps. |
 | `packages/store` | Save interface; file store (one JSON document plus append-only logs) and an in-memory store for tests. |
 | `packages/harness` | CLI: `play`, `replay`, `baseline`, `report`, `inspect`, `models`. |
+| `packages/console` | One-page phone console, local and on Vercel. The browser keeps the save. |
+| `apps/web` | Nuxt play app for testers: email sign-in and a Supabase save per person (ADR 0028). |
 | `configs/` | The books. |
-| `fixtures/` | Golden 125-message Uplands session and recall probes. |
+| `fixtures/` | Golden 125-message Uplands session, 200-turn Uplands and pirate sessions, their recall probes, and the recorded Haiku replays. |
 
-There is no `apps/web` yet. Play is the CLI.
+Play is the CLI, the phone console, or the play app.
 
 ### The save is the book
 
@@ -187,7 +189,7 @@ Travel words belong to the book: ordinary `means`, this world’s `journeys` (sa
 
 ### LLM and storage
 
-Two tiers behind one interface: `strong` for turns, `cheap` for compaction, OOC, and format/delta repair. The mock provider returns scripted drafts so tests and the harness never spend tokens. Real Anthropic runs are manual, refuse to start without a cost or turn cap, and read `ANTHROPIC_API_KEY` from the environment.
+Two tiers behind one interface: `strong` for turns, `cheap` for compaction, OOC, and format/delta repair. The mock provider returns scripted drafts so tests and the harness never spend tokens. Real Anthropic runs are manual, refuse to start without a cost or turn cap, and read `ANTHROPIC_API_KEY` from the environment. The play app can also run Grok through the xAI provider when `XAI_API_KEY` is set (ADR 0030).
 
 The file store keeps `state.json` (atomic replace) plus append-only `turns.jsonl` and `log.jsonl`. A crash between log and state can leave an extra record, never a lost one. The play app stores saves in Supabase, one account at a time, behind the same turn pipeline.
 
@@ -204,11 +206,15 @@ pnpm book play --config configs/uk-life/config.json --provider mock
 
 ## What is done, and what is not
 
-Phase 0 (contracts) and Phase 1 (core build) are implemented, including the playtest-driven ADRs through 0026. Tests run on the mock provider.
+Phase 0 (contracts), Phase 1 (core build), and Phase 2 (the golden-session benchmark) are done. Phase 2 passed on 11 Oct 2026 (ADR 0027). The Phase 3 play app is built and its tester gate is still open. Tests run on the mock provider.
 
-Measured on the mock golden replay, per-turn input stays flat (a little over 3k after the later contract additions, still under the 6,000 target). Live Haiku sessions of 34 and 44 turns held at about 4.9k input tokens a turn, flat across chapter writes, at roughly $0.008 a turn; about a quarter of turns needed a cheap repair call and one in thirty was rolled back. Mock replies are short, so the baseline’s growth is understated; the real comparison is the Phase 2 benchmark on a live model, which has not been run in full. Short live sessions drove most of the later ADRs.
+Measured on the mock golden replay, per-turn input stays flat (a little over 3k after the later contract additions, still under the 6,000 target). Live Haiku sessions of 34 and 44 turns held at about 4.9k input tokens a turn, flat across chapter writes, at roughly $0.008 a turn; about a quarter of turns needed a cheap repair call and one in thirty was rolled back. Mock replies are short, so the baseline’s growth is understated. The real comparison is the golden session on a live model, and that run is the Phase 2 pass ([ADR 0027](./adr/0027-phase-two-passes.md), write-up in [`benchmarks/phase2-uk-life-01.md`](./benchmarks/phase2-uk-life-01.md)): Sonnet 4.6, $2.94 of a $3 cap, engine through all 125 turns flat under 6,000, baseline stopped at turn 64. Recall was 11 of 16 and rollbacks were 1.9% of calls. Those stay on the record as explained misses, and the section 1.2 bars stay. Short live sessions drove most of the later ADRs.
 
-The tester app is `apps/web`: Nuxt, email sign-in, and a Supabase save per person (ADR 0028). The phone console is still there. Not in this repository yet: `need` / attention-miss handling as a second call, a measured delta-first streaming experiment, the hosted trial, and the creator wizard. The wizard, when it exists, is meant to emit this config — prose cards over the string-valued parts, countable parts staying structured — not to invent a new kind of stat.
+Four days before that pass, a live Haiku replay of the 200-turn Uplands session (`fixtures/golden-sessions/uk-life-200.json`, both tiers on Haiku 4.5) cost $1.53. A single call stayed flat at about 5.2k billed input tokens from turn 20 through the last quiet turns; the context builder's own count on turn 175 was 4,351. Fifteen percent of turns needed a repair, none needed an interlude, and seven inputs rolled back. Recall of the five early facts asked again at turn 200 was not at the 90% bar: the mower promise was still in the story, the nickname is still on the player and the out-of-character reply missed it, and the bins were not in the story. The same Haiku replay of Black Water Reckoning, 200 turns, cost $1.62. A single call at turn 200 was 5,544 billed tokens, in line with the quiet turns from turn 30 on. Two inputs rolled back. The debt to Crowe was still answered at turn 200; the captain's name and the meeting place were not. Both replays, like the Phase 2 run, predate reply memory (ADR 0025) and the player ledger (ADR 0026). No live recall run with those in the build is recorded here.
+
+The tester app is `apps/web`: Nuxt, email sign-in, a Supabase save per person (ADR 0028), and a menu that switches the storyteller between Claude and Grok (ADR 0030). The phone console is still there. Not in this repository yet: `need` / attention-miss handling as a second call, a measured delta-first streaming experiment, the hosted trial, gems and billing ([`ECONOMICS.md`](./ECONOMICS.md)), and the creator wizard. The wizard, when it exists, is meant to emit this config — prose cards over the string-valued parts, countable parts staying structured — not to invent a new kind of stat.
+
+The book maker is a later plan ([ADR 0031](./adr/0031-book-maker.md)). On a save the player marks finished, they can pay, outside the play cap, for one still and the stored beat of each shipped turn. It is not part of a turn, and it is not built until a finished save is one someone would want bound.
 
 ---
 
@@ -217,6 +223,9 @@ The tester app is `apps/web`: Nuxt, email sign-in, and a Supabase save per perso
 | If you want… | Read |
 |---|---|
 | Token budgets, turn pipeline, module interface, phase gates | [`ARCHITECTURE.md`](./ARCHITECTURE.md) |
-| Why a given rule exists | [`adr/`](./adr/), numbered in the order the decision was made |
+| Why a given rule exists | [`adr/`](./adr/), numbered in the order the decision was made. 0032 is the exception: decided 10 Oct 2026, filed late |
 | How to work in the repo | [`../AGENTS.md`](../AGENTS.md) |
 | Commands | [`../README.md`](../README.md) |
+| What a save costs, and the gem prices | [`ECONOMICS.md`](./ECONOMICS.md) |
+| The Phase 2 run, with the harness files | [`benchmarks/phase2-uk-life-01.md`](./benchmarks/phase2-uk-life-01.md) |
+| What to call things | [`../GLOSSARY.md`](../GLOSSARY.md) |
