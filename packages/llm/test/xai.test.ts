@@ -59,6 +59,7 @@ describe("XaiProvider", () => {
     expect(() => new XaiProvider({ env: {} })).toThrow(/XAI_API_KEY/);
     expect(() => createProvider("xai", {})).toThrow(/XAI_API_KEY/);
     expect(createProvider("xai", { XAI_API_KEY: "k" }).name).toBe("xai");
+    expect(createProvider("xai", { Xapi: "k" }).name).toBe("xai");
   });
 
   it("sends a stored-off responses request and reads the message, not the reasoning", async () => {

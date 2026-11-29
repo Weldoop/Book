@@ -212,6 +212,11 @@ describe("setupProvider", () => {
     expect(() => setupProvider(args("--provider", "anthropic", "--max-turns", "1", "--faults", "kind=fixable"), { ANTHROPIC_API_KEY: "k" })).toThrow(/mock/);
     expect(() => setupProvider(args("--provider", "gpt"), {})).toThrow(/Unknown --provider/);
   });
+  it("accepts xai with a cap and Xapi as the key name", () => {
+    expect(() => setupProvider(args("--provider", "xai"), { Xapi: "k" })).toThrow(/without a cap/);
+    expect(setupProvider(args("--provider", "xai", "--max-cost-usd", "1"), { Xapi: "k" }).name).toBe("xai");
+    expect(() => setupProvider(args("--provider", "xai", "--max-turns", "1", "--faults", "kind=fixable"), { XAI_API_KEY: "k" })).toThrow(/mock/);
+  });
   it("stopCheck fires once the budget is spent", async () => {
     const s = setupProvider(args("--max-total-tokens", "20"), {});
     expect(s.stopCheck()).toBeUndefined();

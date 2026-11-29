@@ -21,8 +21,8 @@ import type { RuntimeApi } from "./runtime-api.ts";
 
 export const USAGE = `Usage: pnpm book <command> [flags]
 
-  play      --config <path> [--save name] [--provider mock|anthropic] [--delta-first]
-  replay    --config <path> --fixture <path> [--probes <path>] [--provider mock|anthropic]
+  play      --config <path> [--save name] [--provider mock|anthropic|xai] [--delta-first]
+  replay    --config <path> --fixture <path> [--probes <path>] [--provider mock|anthropic|xai]
             [--max-turns N] [--max-cost-usd X] [--max-total-tokens N]
             [--faults every=7,kind=game_breaking] [--save name] [--out <dir>]
   baseline  --config <path> --fixture <path> [same flags as replay]
@@ -30,8 +30,9 @@ export const USAGE = `Usage: pnpm book <command> [flags]
   models                                (list the model ids your API key can use)
   inspect   --save <name> [--turn N]   (per-turn tokens, outcomes, repairs for a saved game)
 
-Real-model runs need --provider anthropic, ANTHROPIC_API_KEY in the environment,
-and at least one of --max-cost-usd, --max-total-tokens, --max-turns.`;
+Real-model runs need --provider anthropic or xai, the matching API key
+(ANTHROPIC_API_KEY, or XAI_API_KEY / Xapi), and at least one of
+--max-cost-usd, --max-total-tokens, --max-turns.`;
 
 export interface CliDeps {
   env?: Record<string, string | undefined>;
@@ -126,13 +127,25 @@ export async function runCli(argv: string[], deps: CliDeps = {}): Promise<number
   const args = parseFlags(argv);
 
   try {
-    const needsKey =
+    const providerFlag = flagString(args, "provider");
+    const needsAnthropic =
       ["play", "replay", "baseline", "models"].includes(args.command ?? "") &&
-      (args.command === "models" || flagString(args, "provider") === "anthropic");
-    if (needsKey && !env.ANTHROPIC_API_KEY && !deps.env) {
+      (args.command === "models" || providerFlag === "anthropic");
+    if (needsAnthropic && !env.ANTHROPIC_API_KEY && !deps.env) {
       const key = await promptSecret("ANTHROPIC_API_KEY not set. Paste it now (hidden, not saved): ");
       if (!key) throw new Error("No API key entered.");
       env = { ...env, ANTHROPIC_API_KEY: key };
+    }
+    if (
+      ["play", "replay", "baseline"].includes(args.command ?? "") &&
+      providerFlag === "xai" &&
+      !env.XAI_API_KEY &&
+      !env.Xapi &&
+      !deps.env
+    ) {
+      const key = await promptSecret("XAI_API_KEY not set. Paste it now (hidden, not saved): ");
+      if (!key) throw new Error("No API key entered.");
+      env = { ...env, XAI_API_KEY: key };
     }
     switch (args.command) {
       case "play": {
