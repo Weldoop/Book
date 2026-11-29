@@ -60,7 +60,7 @@ export async function loadRuntimeApi(): Promise<RuntimeApi> {
     mod = await import(specifier);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    throw new Error(`Could not load @book/runtime (${msg}). Has the turn runtime been built yet?`);
+    throw new Error(`Could not load @book/runtime (${msg}). Has the turn runtime been built yet?`, { cause: err });
   }
   const api = mod as Partial<RuntimeApi>;
   if (!api.createRuntime || !api.newGame || !api.playTurn) {

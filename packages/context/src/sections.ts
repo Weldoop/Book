@@ -176,7 +176,7 @@ export function focusSection(
 ): { section: Section; shown: string[] } {
   const header = "## FOCUS ENTITIES";
   let trimmed = false;
-  let entries: FocusEntry[] = [];
+  const entries: FocusEntry[] = [];
   const places = entityPlaces(state);
   for (const id of ids) {
     const entity = state.entities[id];

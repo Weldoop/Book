@@ -55,7 +55,7 @@ export class FileStore implements Store {
     try {
       raw = await readFile(path, "utf8");
     } catch (err) {
-      if (isNotFound(err)) throw new Error(`Save "${saveId}" not found in ${this.root}`);
+      if (isNotFound(err)) throw new Error(`Save "${saveId}" not found in ${this.root}`, { cause: err });
       throw err;
     }
     let json: unknown;
@@ -79,7 +79,7 @@ export class FileStore implements Store {
           () => true,
           () => false,
         );
-        if (exists) throw new Error(`Save "${state.save_id}" already exists`);
+        if (exists) throw new Error(`Save "${state.save_id}" already exists`, { cause: err });
       } else throw err;
     }
     await atomicWrite(join(dir, "state.json"), JSON.stringify(state, null, 2));

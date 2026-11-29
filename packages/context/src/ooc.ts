@@ -16,9 +16,9 @@ export const OOC_SYSTEM = [
 
 export function stripOocMarkers(input: string): string {
   let s = input.trim();
-  s = s.replace(/^ooc\s*[:\-]\s*/i, "");
+  s = s.replace(/^ooc\s*[:-]\s*/i, "");
   const paren = /^\(\s*([\s\S]*?)\s*\)$/.exec(s);
-  if (paren?.[1] !== undefined) s = paren[1].replace(/^ooc\s*[:\-]\s*/i, "");
+  if (paren?.[1] !== undefined) s = paren[1].replace(/^ooc\s*[:-]\s*/i, "");
   return s.trim();
 }
 
